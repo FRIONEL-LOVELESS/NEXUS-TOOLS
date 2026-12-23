@@ -1,0 +1,3569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NEXUS OS Tools v10</title>
+<style>
+  :root {
+    --luna-blue: #0054E3;
+    --luna-blue-light: #3583FF;
+    --luna-blue-dark: #00349A;
+    --luna-title-grad: linear-gradient(180deg, #0997FF 0%, #0054E3 12%, #0054E3 82%, #003C9E 100%);
+    --chrome-bg: #ECE9D8;
+    --chrome-panel: #F5F3E8;
+    --chrome-field: #FFFFFF;
+    --chrome-border: #ACA899;
+    --chrome-dark: #716F64;
+    --chrome-light: #FFFFFF;
+    --start-green: #3C813A;
+    --start-green-top: #5BB857;
+    --start-green-dark: #255723;
+    --yaru-orange: #E95420;
+    --yaru-aubergine: #77216F;
+    --text-main: #1A1A1A;
+    --text-muted: #4A4A44;
+    --danger: #C62828;
+    --p1-color: #0054E3;
+    --p2-color: #2E7D32;
+    --focus-ring: #FF9800;
+    --shadow-win: 0 10px 28px rgba(0, 24, 72, 0.36);
+    --desktop-bg:
+      radial-gradient(ellipse 140% 55% at 50% 102%, #3D8F2A 0%, #58B138 38%, transparent 39%),
+      radial-gradient(ellipse 100% 48% at 15% 100%, #6AC43F 0%, #4C9B2D 52%, transparent 53%),
+      radial-gradient(ellipse 110% 42% at 88% 100%, #52AD33 0%, #367E23 58%, transparent 59%),
+      linear-gradient(180deg, #2468D4 0%, #4E97F0 40%, #9FD0FF 70%, #D9EEFF 100%);
+  }
+
+  html.nl-eink {
+    --luna-blue: #111111;
+    --luna-blue-light: #333333;
+    --luna-blue-dark: #000000;
+    --luna-title-grad: linear-gradient(180deg, #111111 0%, #111111 100%);
+    --chrome-bg: #FFFFFF;
+    --chrome-panel: #FFFFFF;
+    --chrome-field: #FFFFFF;
+    --chrome-border: #111111;
+    --chrome-dark: #000000;
+    --chrome-light: #111111;
+    --start-green: #111111;
+    --start-green-top: #111111;
+    --start-green-dark: #000000;
+    --yaru-orange: #111111;
+    --yaru-aubergine: #111111;
+    --text-main: #000000;
+    --text-muted: #222222;
+    --danger: #000000;
+    --p1-color: #000000;
+    --p2-color: #333333;
+    --focus-ring: #000000;
+    --shadow-win: none;
+    --desktop-bg: #FFFFFF;
+  }
+
+  html.nl-eink * {
+    text-shadow: none !important;
+    box-shadow: none !important;
+    transition: none !important;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: clip;
+    font-family: "Trebuchet MS", "Segoe UI", Tahoma, Verdana, system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--text-main);
+    background: var(--desktop-bg);
+    background-attachment: fixed;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-bottom: 52px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Classic beveled button system */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+    background: linear-gradient(180deg, #FFFFFF 0%, #ECE9D8 75%, #DDD9C6 100%);
+    border: 2px solid;
+    border-color: var(--chrome-light) var(--chrome-dark) var(--chrome-dark) var(--chrome-light);
+    border-radius: 3px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    white-space: nowrap;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: linear-gradient(180deg, #FFFDF5 0%, #F5F2E6 75%, #E5E0CA 100%);
+  }
+
+  .btn:active:not(:disabled),
+  .btn.active {
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    background: linear-gradient(180deg, #DCD8C4 0%, #ECE9D8 100%);
+  }
+
+  .btn:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+  }
+
+  .btn-green {
+    color: #FFFFFF;
+    background: linear-gradient(180deg, var(--start-green-top) 0%, var(--start-green) 55%, var(--start-green-dark) 100%);
+    border-color: #7AD176 var(--start-green-dark) var(--start-green-dark) #7AD176;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  }
+
+  .btn-green:hover:not(:disabled) {
+    background: linear-gradient(180deg, #6BC867 0%, #449242 55%, #2B6529 100%);
+  }
+
+  .btn-blue {
+    color: #FFFFFF;
+    background: linear-gradient(180deg, #4B96FF 0%, var(--luna-blue) 60%, var(--luna-blue-dark) 100%);
+    border-color: #8FC0FF var(--luna-blue-dark) var(--luna-blue-dark) #8FC0FF;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  }
+
+  .btn-blue:hover:not(:disabled) {
+    background: linear-gradient(180deg, #66A8FF 0%, #1665F0 60%, #003CB3 100%);
+  }
+
+  .btn-orange {
+    color: #FFFFFF;
+    background: linear-gradient(180deg, #F67D52 0%, var(--yaru-orange) 60%, #B83910 100%);
+    border-color: #FFA987 #942A08 #942A08 #FFA987;
+  }
+
+  .btn-sm {
+    min-height: 44px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  html.nl-eink .btn {
+    background: #FFFFFF;
+    color: #000000;
+    border: 2px solid #000000;
+  }
+
+  html.nl-eink .btn.active,
+  html.nl-eink .btn-green,
+  html.nl-eink .btn-blue,
+  html.nl-eink .btn-orange {
+    background: #000000;
+    color: #FFFFFF;
+    border: 2px solid #000000;
+  }
+
+  /* Shell layout */
+  .desktop-wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .top-brand-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--luna-title-grad);
+    border: 2px solid var(--luna-blue-dark);
+    border-radius: 6px;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(0, 32, 96, 0.25);
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 4px;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    line-height: 1.15;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+
+  .version-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    background: var(--yaru-orange);
+    color: #FFFFFF;
+    border: 1px solid #FFFFFF;
+    border-radius: 999px;
+  }
+
+  html.nl-eink .version-badge {
+    background: #FFFFFF;
+    color: #000000;
+    border: 1px solid #FFFFFF;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .eink-toggle {
+    min-height: 44px;
+    padding: 4px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .eink-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  html.nl-eink .eink-toggle {
+    background: #FFFFFF;
+    color: #000000;
+    border: 2px solid #FFFFFF;
+  }
+
+  /* Launcher tabs */
+  .launcher-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    padding: 6px;
+    background: var(--chrome-bg);
+    border: 2px solid;
+    border-color: var(--chrome-light) var(--chrome-dark) var(--chrome-dark) var(--chrome-light);
+    border-radius: 4px;
+  }
+
+  .launcher-tab {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 6px 10px;
+    background: #F9F7EE;
+    color: var(--text-main);
+    border: 2px solid;
+    border-color: var(--chrome-light) var(--chrome-border) var(--chrome-border) var(--chrome-light);
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    overflow: hidden;
+  }
+
+  .launcher-tab:hover {
+    background: #FFFDF7;
+    border-color: var(--luna-blue-light);
+  }
+
+  .launcher-tab[aria-selected="true"] {
+    background: var(--luna-blue);
+    color: #FFFFFF;
+    border-color: var(--luna-blue-dark) #6BA7FF #6BA7FF var(--luna-blue-dark);
+  }
+
+  .launcher-tab span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .launcher-icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+  }
+
+  html.nl-eink .launcher-tab {
+    background: #FFFFFF;
+    color: #000000;
+    border: 2px solid #000000;
+  }
+
+  html.nl-eink .launcher-tab[aria-selected="true"] {
+    background: #000000;
+    color: #FFFFFF;
+  }
+
+  /* Main window */
+  .os-window {
+    background: var(--chrome-bg);
+    border: 3px solid var(--luna-blue);
+    border-radius: 8px 8px 4px 4px;
+    box-shadow: var(--shadow-win);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  html.nl-eink .os-window {
+    border: 2px solid #000000;
+    border-radius: 4px;
+  }
+
+  .win-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    background: var(--luna-title-grad);
+    color: #FFFFFF;
+    border-bottom: 2px solid var(--luna-blue-dark);
+  }
+
+  .win-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .win-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .win-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .win-ctrl-btn {
+    width: 28px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #FFFFFF;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #4B96FF 0%, #0054E3 100%);
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .win-ctrl-btn.close-btn {
+    background: linear-gradient(180deg, #F06D58 0%, #C8321F 100%);
+  }
+
+  html.nl-eink .win-ctrl-btn,
+  html.nl-eink .win-ctrl-btn.close-btn {
+    background: #FFFFFF;
+    color: #000000;
+    border: 1px solid #FFFFFF;
+  }
+
+  .win-body {
+    padding: 14px;
+    background: var(--chrome-bg);
+    flex: 1;
+  }
+
+  .app-panel {
+    display: none;
+  }
+
+  .app-panel.active {
+    display: block;
+  }
+
+  .panel-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    background: var(--chrome-panel);
+    border: 2px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    border-radius: 3px;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    min-height: 36px;
+    background: var(--chrome-field);
+    border: 2px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    border-radius: 2px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .status-pill.p1 {
+    border-left: 5px solid var(--p1-color);
+  }
+
+  .status-pill.p2 {
+    border-left: 5px solid var(--p2-color);
+  }
+
+  .status-pill.turn-active {
+    background: #FFF6D6;
+    outline: 2px solid var(--yaru-orange);
+  }
+
+  html.nl-eink .status-pill.turn-active {
+    background: #000000;
+    color: #FFFFFF;
+    outline: 2px solid #000000;
+  }
+
+  .banner-msg {
+    display: none;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border: 2px solid var(--start-green-dark);
+    background: #E7F6E7;
+    color: #1A3F1A;
+    font-weight: 800;
+    border-radius: 3px;
+  }
+
+  .banner-msg.show {
+    display: block;
+  }
+
+  .banner-msg.danger {
+    border-color: #8E0000;
+    background: #FDECEA;
+    color: #7A1212;
+  }
+
+  html.nl-eink .banner-msg,
+  html.nl-eink .banner-msg.danger {
+    background: #FFFFFF;
+    color: #000000;
+    border: 3px solid #000000;
+  }
+
+  .win-statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 12px;
+    background: var(--chrome-panel);
+    border-top: 2px solid var(--chrome-border);
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Toast */
+  .toast-box {
+    position: fixed;
+    left: 50%;
+    bottom: 60px;
+    transform: translateX(-50%) translateY(16px);
+    padding: 10px 18px;
+    background: #1A1A1A;
+    color: #FFFFFF;
+    border: 2px solid var(--yaru-orange);
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 900;
+    max-width: calc(100vw - 24px);
+    text-align: center;
+  }
+
+  .toast-box.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  html.nl-eink .toast-box {
+    background: #000000;
+    border-color: #FFFFFF;
+  }
+
+  /* APP 1: MINESWEEPER */
+  .ms-board-wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    overflow-x: auto;
+    padding: 4px 0;
+  }
+
+  .ms-grid {
+    display: grid;
+    gap: 2px;
+    padding: 6px;
+    background: #BDB9A8;
+    border: 3px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    border-radius: 3px;
+    max-width: 100%;
+  }
+
+  .ms-cell {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #FFFFFF 0%, #DFDCD0 100%);
+    border: 2px solid;
+    border-color: var(--chrome-light) var(--chrome-dark) var(--chrome-dark) var(--chrome-light);
+    cursor: pointer;
+    user-select: none;
+    color: var(--text-main);
+  }
+
+  .ms-cell.size-12 {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .ms-cell.revealed {
+    background: #EFECE0;
+    border: 1px solid #B6B2A1;
+    cursor: default;
+  }
+
+  .ms-cell.flagged {
+    background: #FFF3D1;
+  }
+
+  .ms-cell.mine-hit {
+    background: #FFCDD2;
+    border: 2px solid #B71C1C;
+  }
+
+  .ms-cell.n1 { color: #0054E3; }
+  .ms-cell.n2 { color: #2E7D32; }
+  .ms-cell.n3 { color: #C62828; }
+  .ms-cell.n4 { color: #283593; }
+  .ms-cell.n5 { color: #6A1B9A; }
+  .ms-cell.n6 { color: #00695C; }
+  .ms-cell.n7 { color: #212121; }
+  .ms-cell.n8 { color: #546E7A; }
+
+  html.nl-eink .ms-cell {
+    background: #FFFFFF;
+    color: #000000;
+    border: 2px solid #000000;
+  }
+
+  html.nl-eink .ms-cell.revealed {
+    background: #E8E8E8;
+    border: 1px solid #000000;
+  }
+
+  html.nl-eink .ms-cell.mine-hit,
+  html.nl-eink .ms-cell.flagged {
+    background: #000000;
+    color: #FFFFFF;
+  }
+
+  /* APP 2: 2P SNAKE */
+  .snake-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .snake-canvas-box {
+    width: 100%;
+    max-width: 600px;
+    background: #1B281B;
+    border: 4px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  html.nl-eink .snake-canvas-box {
+    background: #FFFFFF;
+    border: 3px solid #000000;
+  }
+
+  #snakeCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .dpads-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .dpad-card {
+    background: var(--chrome-panel);
+    border: 2px solid;
+    border-color: var(--chrome-light) var(--chrome-dark) var(--chrome-dark) var(--chrome-light);
+    border-radius: 4px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dpad-label {
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .dpad-label.p1 { color: var(--p1-color); }
+  .dpad-label.p2 { color: var(--p2-color); }
+
+  .dpad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 46px);
+    grid-template-rows: repeat(2, 44px);
+    gap: 4px;
+  }
+
+  .dpad-up { grid-column: 2; grid-row: 1; }
+  .dpad-left { grid-column: 1; grid-row: 2; }
+  .dpad-down { grid-column: 2; grid-row: 2; }
+  .dpad-right { grid-column: 3; grid-row: 2; }
+
+  .dpad-btn {
+    min-height: 44px;
+    width: 46px;
+    padding: 0;
+    font-size: 17px;
+    font-weight: 900;
+  }
+
+  /* APP 3: CALCULATOR */
+  .calc-shell {
+    max-width: 340px;
+    margin: 0 auto;
+    background: var(--chrome-panel);
+    padding: 12px;
+    border: 2px solid;
+    border-color: var(--chrome-light) var(--chrome-dark) var(--chrome-dark) var(--chrome-light);
+    border-radius: 4px;
+  }
+
+  .calc-display-box {
+    background: #FFFFFF;
+    border: 2px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    text-align: right;
+  }
+
+  .calc-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 18px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .calc-mem-badge {
+    padding: 1px 6px;
+    background: var(--luna-blue);
+    color: #FFFFFF;
+    border-radius: 2px;
+    visibility: hidden;
+  }
+
+  .calc-mem-badge.visible {
+    visibility: visible;
+  }
+
+  .calc-value {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-main);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .calc-btn {
+    min-height: 48px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .calc-btn.op {
+    color: var(--luna-blue-dark);
+    background: linear-gradient(180deg, #EAF2FF 0%, #D2E3FC 100%);
+  }
+
+  .calc-btn.mem {
+    color: #8E0000;
+    background: linear-gradient(180deg, #FFF0F0 0%, #F4D8D8 100%);
+    font-size: 13px;
+  }
+
+  .calc-btn.eq {
+    grid-column: span 2;
+  }
+
+  html.nl-eink .calc-btn.op,
+  html.nl-eink .calc-btn.mem {
+    background: #FFFFFF;
+    color: #000000;
+  }
+
+  /* APP 4: NOTEPAD */
+  .notepad-area {
+    width: 100%;
+    min-height: 300px;
+    padding: 12px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-main);
+    background: #FFFFFF;
+    border: 2px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    border-radius: 2px;
+    resize: vertical;
+  }
+
+  .notepad-stats {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  /* APP 5: PAINT */
+  .swatch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .swatch-btn {
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--chrome-dark);
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .swatch-btn.selected {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 1px;
+    transform: scale(1.08);
+  }
+
+  .paint-canvas-wrap {
+    width: 100%;
+    background: #FFFFFF;
+    border: 3px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  #paintCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    background: #FFFFFF;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .range-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* APP 6: CLOCK / STOPWATCH / TIMER */
+  .time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .time-card {
+    background: var(--chrome-panel);
+    border: 2px solid;
+    border-color: var(--chrome-light) var(--chrome-dark) var(--chrome-dark) var(--chrome-light);
+    border-radius: 4px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .time-card h3 {
+    margin: 0;
+    font-size: 14px;
+    color: var(--luna-blue-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  html.nl-eink .time-card h3 {
+    color: #000000;
+  }
+
+  .digital-readout {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 26px;
+    font-weight: 800;
+    padding: 8px 12px;
+    background: #FFFFFF;
+    border: 2px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    border-radius: 2px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .lap-list {
+    width: 100%;
+    max-height: 150px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 6px 10px 6px 26px;
+    background: #FFFFFF;
+    border: 1px solid var(--chrome-border);
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12px;
+  }
+
+  .timer-inputs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .num-input {
+    width: 68px;
+    min-height: 44px;
+    padding: 4px 6px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    background: #FFFFFF;
+    color: var(--text-main);
+    border: 2px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+  }
+
+  .timer-bar-bg {
+    width: 100%;
+    height: 12px;
+    background: #FFFFFF;
+    border: 1px solid var(--chrome-dark);
+    overflow: hidden;
+  }
+
+  .timer-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--start-green);
+  }
+
+  .done-badge {
+    display: none;
+    padding: 6px 14px;
+    background: var(--yaru-orange);
+    color: #FFFFFF;
+    font-weight: 900;
+    border-radius: 999px;
+    border: 2px solid #FFFFFF;
+  }
+
+  .done-badge.show {
+    display: inline-block;
+  }
+
+  /* APP 7: MEMORY MATCH */
+  .mem-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .mem-card {
+    aspect-ratio: 1 / 1;
+    min-height: 68px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #3583FF 0%, #0054E3 100%);
+    color: #FFFFFF;
+    border: 3px solid;
+    border-color: #8FC0FF var(--luna-blue-dark) var(--luna-blue-dark) #8FC0FF;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 24px;
+    font-weight: 900;
+  }
+
+  .mem-card.flipped,
+  .mem-card.matched {
+    background: #FFFFFF;
+    color: var(--text-main);
+    border-color: var(--chrome-border);
+  }
+
+  .mem-card.matched {
+    background: #E8F5E9;
+    border-color: var(--start-green);
+  }
+
+  html.nl-eink .mem-card {
+    background: #000000;
+    color: #FFFFFF;
+    border: 2px solid #000000;
+  }
+
+  html.nl-eink .mem-card.flipped,
+  html.nl-eink .mem-card.matched {
+    background: #FFFFFF;
+    color: #000000;
+    border: 2px solid #000000;
+  }
+
+  /* APP 8: SYSTEM INFO & SYMBOLS */
+  .sys-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .sys-card {
+    background: #FFFFFF;
+    border: 2px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    padding: 10px 12px;
+    border-radius: 2px;
+  }
+
+  .sys-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+  }
+
+  .sys-val {
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--luna-blue-dark);
+    margin-top: 2px;
+  }
+
+  html.nl-eink .sys-val {
+    color: #000000;
+  }
+
+  .sym-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sym-btn {
+    min-height: 58px;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 4px;
+  }
+
+  .sym-glyph {
+    font-size: 22px;
+    line-height: 1.1;
+  }
+
+  .sym-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  /* Taskbar & Start Popup */
+  body {
+    padding-bottom: 54px;
+    padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+  }
+  .taskbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    min-height: 46px;
+    background: #0054E3;
+    background: var(--luna-title-grad);
+    border-top: 2px solid #76B4FF;
+    display: -webkit-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 8px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    z-index: 800;
+  }
+
+  html.nl-eink .taskbar {
+    background: #FFFFFF;
+    border-top: 2px solid #000000;
+  }
+
+  .start-btn {
+    height: 100%;
+    min-height: 44px;
+    padding: 0 18px 0 12px;
+    border: none;
+    border-right: 2px solid var(--start-green-dark);
+    border-radius: 0 12px 12px 0;
+    background: linear-gradient(180deg, #6BC867 0%, var(--start-green) 48%, var(--start-green-dark) 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  html.nl-eink .start-btn {
+    background: #000000;
+    color: #FFFFFF;
+    border-right: 2px solid #000000;
+    border-radius: 0;
+    font-style: normal;
+  }
+
+  .taskbar-mid {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .taskbar-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 12px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 3px;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  html.nl-eink .taskbar-pill {
+    background: #000000;
+    color: #FFFFFF;
+    border-color: #000000;
+  }
+
+  .taskbar-tray {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    height: 34px;
+    background: rgba(0, 28, 84, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 3px;
+    color: #FFFFFF;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  html.nl-eink .taskbar-tray {
+    background: #FFFFFF;
+    color: #000000;
+    border: 2px solid #000000;
+  }
+
+  .start-menu {
+    position: fixed;
+    left: 4px;
+    bottom: 50px;
+    bottom: calc(50px + env(safe-area-inset-bottom, 0px));
+    width: 460px;
+    max-width: calc(100vw - 8px);
+    background: var(--chrome-bg);
+    border: 3px solid var(--luna-blue);
+    border-radius: 6px 6px 0 0;
+    box-shadow: var(--shadow-win);
+    display: none;
+    z-index: 850;
+    overflow: hidden;
+  }
+  .start-menu-cols {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    background: #FFFFFF;
+  }
+  .start-col-left {
+    padding: 4px;
+    border-right: 1px solid #C8D7EC;
+    background: #FFFFFF;
+  }
+  .start-col-right {
+    padding: 6px;
+    background: #D3E5FA;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  html.nl-eink .start-col-right {
+    background: #FFFFFF;
+    border-left: 2px solid #000000;
+  }
+  html.nl-eink .start-col-left {
+    border-right: 1px solid #000000;
+  }
+  .start-col-heading {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #00349A;
+    padding: 4px 6px 2px;
+  }
+  html.nl-eink .start-col-heading {
+    color: #000000;
+  }
+  .start-link-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 9px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    text-decoration: none;
+    color: #1A1A1A;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    width: 100%;
+  }
+  .start-link-item small {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #3D5A80;
+    margin-top: 2px;
+  }
+  .start-link-item.space-home {
+    background: #FFFFFF;
+    border: 2px solid #0054E3;
+    color: #00349A;
+  }
+  .start-link-item:hover,
+  .start-link-item:focus-visible {
+    background: #0054E3;
+    color: #FFFFFF;
+  }
+  .start-link-item:hover small,
+  .start-link-item:focus-visible small {
+    color: #EAF2FF;
+  }
+  html.nl-eink .start-link-item,
+  html.nl-eink .start-link-item.space-home {
+    background: #FFFFFF;
+    color: #000000;
+    border: 1px solid #000000;
+  }
+  html.nl-eink .start-link-item small {
+    color: #222222;
+  }
+  html.nl-eink .start-link-item:hover,
+  html.nl-eink .start-link-item:focus-visible {
+    background: #000000;
+    color: #FFFFFF;
+  }
+  .tray-eink-btn {
+    min-height: 30px;
+    padding: 2px 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 3px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tray-eink-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+  html.nl-eink .tray-eink-btn {
+    background: #000000;
+    color: #FFFFFF;
+    border: 1px solid #000000;
+  }
+  @media (max-width: 500px) {
+    .start-menu-cols {
+      grid-template-columns: 1fr;
+    }
+    .start-col-left {
+      border-right: none;
+      border-bottom: 2px solid #C8D7EC;
+      max-height: 46vh;
+      overflow-y: auto;
+    }
+  }
+
+  .start-menu.open {
+    display: block;
+  }
+
+  html.nl-eink .start-menu {
+    border: 2px solid #000000;
+  }
+
+  .start-menu-head {
+    padding: 10px 12px;
+    background: var(--luna-title-grad);
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .start-menu-list {
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+    gap: 2px;
+  }
+
+  .start-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    width: 100%;
+    padding: 6px 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .start-menu-item:hover,
+  .start-menu-item:focus-visible {
+    background: var(--luna-blue);
+    color: #FFFFFF;
+  }
+
+  html.nl-eink .start-menu-item:hover,
+  html.nl-eink .start-menu-item:focus-visible {
+    background: #000000;
+    color: #FFFFFF;
+  }
+
+
+  /* APP 9: OPEN-API TESTER & APP 10: DEV UTILITIES */
+  .api-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+  .text-input, .select-input {
+    min-height: 44px;
+    padding: 6px 10px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+    color: var(--text-main);
+    background: #FFFFFF;
+    border: 2px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    border-radius: 2px;
+  }
+  .text-input {
+    flex: 1 1 240px;
+    width: 100%;
+  }
+  .select-input {
+    font-family: inherit;
+    font-weight: 700;
+  }
+  .code-out {
+    width: 100%;
+    min-height: 180px;
+    max-height: 360px;
+    overflow: auto;
+    padding: 10px 12px;
+    margin: 0;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #111111;
+    background: #FFFFFF;
+    border: 2px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    border-radius: 2px;
+  }
+  .curl-box {
+    margin-top: 8px;
+    padding: 8px 10px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12px;
+    background: #F0EFE6;
+    border: 1px solid var(--chrome-border);
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  html.nl-eink .curl-box {
+    background: #FFFFFF;
+    border: 2px solid #000000;
+  }
+  .dev-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .dev-card {
+    background: var(--chrome-panel);
+    border: 2px solid;
+    border-color: var(--chrome-light) var(--chrome-dark) var(--chrome-dark) var(--chrome-light);
+    border-radius: 4px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dev-card h3 {
+    margin: 0;
+    font-size: 14px;
+    color: var(--luna-blue-dark);
+    letter-spacing: 0.2px;
+  }
+  html.nl-eink .dev-card h3 {
+    color: #000000;
+  }
+  .dev-textarea {
+    width: 100%;
+    min-height: 76px;
+    padding: 8px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+    color: var(--text-main);
+    background: #FFFFFF;
+    border: 2px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    border-radius: 2px;
+    resize: vertical;
+  }
+  .regex-preview {
+    min-height: 60px;
+    padding: 8px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #FFFFFF;
+    border: 2px solid;
+    border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light) var(--chrome-dark);
+    border-radius: 2px;
+  }
+  .regex-hit {
+    background: #FFE082;
+    color: #1A1A1A;
+    font-weight: 800;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  html.nl-eink .regex-hit {
+    background: #000000;
+    color: #FFFFFF;
+  }
+  .kv-out {
+    padding: 7px 9px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12px;
+    background: #FFFFFF;
+    border: 1px solid var(--chrome-border);
+    overflow-wrap: anywhere;
+    min-height: 34px;
+  }
+  @media (max-width: 900px) {
+    .dev-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Responsive breakpoints */
+  @media (max-width: 900px) {
+    .time-grid {
+      grid-template-columns: 1fr;
+    }
+    .launcher-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .desktop-wrap {
+      padding: 6px 6px 14px;
+      gap: 8px;
+    }
+    .brand-title {
+      font-size: 15px;
+    }
+    .launcher-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+    }
+    .launcher-tab {
+      font-size: 12px;
+      padding: 6px 8px;
+    }
+    .win-body {
+      padding: 10px 8px;
+    }
+    .dpads-row {
+      grid-template-columns: 1fr;
+    }
+    .sys-grid {
+      grid-template-columns: 1fr;
+    }
+    .sym-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .ms-cell {
+      width: 34px;
+      height: 34px;
+      font-size: 14px;
+    }
+    .ms-cell.size-12 {
+      width: 26px;
+      height: 26px;
+      font-size: 12px;
+    }
+    .taskbar-pill {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="desktop-wrap">
+  <header class="top-brand-bar" role="banner">
+    <div class="brand-left">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <rect x="3" y="3" width="8" height="8" rx="1.5" fill="#FF7043"/>
+          <rect x="13" y="3" width="8" height="8" rx="1.5" fill="#81C784"/>
+          <rect x="3" y="13" width="8" height="8" rx="1.5" fill="#64B5F6"/>
+          <rect x="13" y="13" width="8" height="8" rx="1.5" fill="#FFD54F"/>
+        </svg>
+      </div>
+      <h1 class="brand-title">NEXUS OS Tools</h1>
+      <span class="version-badge">v10</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="einkToggleBtn" class="eink-toggle" aria-pressed="false">E-Ink / Oasis Mode (Off)</button>
+    </div>
+  </header>
+
+  <nav class="launcher-strip" id="launcherStrip" role="tablist" aria-label="NEXUS OS Tools Apps">
+    <button type="button" class="launcher-tab" role="tab" data-app="minesweeper" aria-selected="true" aria-controls="panel-minesweeper" id="tab-minesweeper">
+      <svg class="launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#222"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" stroke="#C62828" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="10" r="1.6" fill="#fff"/></svg>
+      <span>Minesweeper 2P</span>
+    </button>
+    <button type="button" class="launcher-tab" role="tab" data-app="snake" aria-selected="false" aria-controls="panel-snake" id="tab-snake">
+      <svg class="launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16h5V8h6v8h5" stroke="#2E7D32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="20" cy="16" r="1.2" fill="#fff"/></svg>
+      <span>2P Snake</span>
+    </button>
+    <button type="button" class="launcher-tab" role="tab" data-app="calculator" aria-selected="false" aria-controls="panel-calculator" id="tab-calculator">
+      <svg class="launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" fill="#0054E3"/><rect x="7" y="5" width="10" height="4" fill="#E3F2FD"/><rect x="7" y="11" width="3" height="3" fill="#fff"/><rect x="11" y="11" width="3" height="3" fill="#fff"/><rect x="15" y="11" width="2" height="7" fill="#FFB300"/><rect x="7" y="15" width="3" height="3" fill="#fff"/><rect x="11" y="15" width="3" height="3" fill="#fff"/></svg>
+      <span>Calculator</span>
+    </button>
+    <button type="button" class="launcher-tab" role="tab" data-app="notepad" aria-selected="false" aria-controls="panel-notepad" id="tab-notepad">
+      <svg class="launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5" fill="#FFFDE7" stroke="#5D4037" stroke-width="1.5"/><path d="M7 8h10M7 12h10M7 16h6" stroke="#1565C0" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Notepad</span>
+    </button>
+    <button type="button" class="launcher-tab" role="tab" data-app="paint" aria-selected="false" aria-controls="panel-paint" id="tab-paint">
+      <svg class="launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1.4-3.4c-.5-.5-.1-1.6.7-1.6H18a4 4 0 0 0 3-6.6A9 9 0 0 0 12 3z" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4"/><circle cx="8" cy="10" r="1.6" fill="#E53935"/><circle cx="12" cy="7.5" r="1.6" fill="#1E88E5"/><circle cx="16" cy="9.5" r="1.6" fill="#43A047"/><circle cx="7.8" cy="14.5" r="1.6" fill="#8E24AA"/></svg>
+      <span>Paint Sketchpad</span>
+    </button>
+    <button type="button" class="launcher-tab" role="tab" data-app="clock" aria-selected="false" aria-controls="panel-clock" id="tab-clock">
+      <svg class="launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#FFFFFF" stroke="#0054E3" stroke-width="2"/><path d="M12 7v5l3.5 2" stroke="#C62828" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      <span>Clock &amp; Timer</span>
+    </button>
+    <button type="button" class="launcher-tab" role="tab" data-app="memory" aria-selected="false" aria-controls="panel-memory" id="tab-memory">
+      <svg class="launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="11" rx="1.5" fill="#77216F"/><rect x="13" y="9" width="8" height="11" rx="1.5" fill="#E95420"/></svg>
+      <span>Memory Match</span>
+    </button>
+    <button type="button" class="launcher-tab" role="tab" data-app="sysinfo" aria-selected="false" aria-controls="panel-sysinfo" id="tab-sysinfo">
+      <svg class="launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="#0054E3"/><rect x="5" y="6" width="14" height="8" fill="#BBDEFB"/><path d="M9 19h6M12 16v3" stroke="#37474F" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>System &amp; Symbols</span>
+    </button>
+    <button type="button" class="launcher-tab" role="tab" data-app="openapi" aria-selected="false" aria-controls="panel-openapi" id="tab-openapi">
+      <svg class="launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#0054E3"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" stroke="#FFFFFF" stroke-width="1.6" fill="none"/></svg>
+      <span>Open-API Tester</span>
+    </button>
+    <button type="button" class="launcher-tab" role="tab" data-app="devutils" aria-selected="false" aria-controls="panel-devutils" id="tab-devutils">
+      <svg class="launcher-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="#3C813A"/><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 8l-2 8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span>Dev Utilities</span>
+    </button>
+  </nav>
+
+  <main class="os-window" aria-live="off">
+    <div class="win-titlebar">
+      <div class="win-title-group">
+        <span class="version-badge" style="font-size:10px;padding:1px 6px;">v10</span>
+        <h2 class="win-title" id="activeWinTitle">Minesweeper — 2P Turn-Based</h2>
+      </div>
+      <div class="win-controls">
+        <button type="button" class="win-ctrl-btn" id="btnPrevApp" title="Previous App" aria-label="Previous App">‹</button>
+        <button type="button" class="win-ctrl-btn" id="btnNextApp" title="Next App" aria-label="Next App">›</button>
+        <button type="button" class="win-ctrl-btn close-btn" id="btnQuickMenu" title="Open Apps Menu" aria-label="Open Apps Menu">≡</button>
+      </div>
+    </div>
+
+    <div class="win-body">
+      <!-- 1. MINESWEEPER -->
+      <section class="app-panel active" id="panel-minesweeper" role="tabpanel" aria-labelledby="tab-minesweeper">
+        <div class="panel-toolbar">
+          <button type="button" class="btn btn-green" id="msNewBtn">New Game</button>
+          <button type="button" class="btn active" id="msMode2P">2P Hotseat</button>
+          <button type="button" class="btn" id="msMode1P">1P Solo</button>
+          <button type="button" class="btn active" id="msSize9">9×9 (10)</button>
+          <button type="button" class="btn" id="msSize12">12×12 (20)</button>
+          <button type="button" class="btn" id="msFlagBtn" aria-pressed="false">Flag Mode: Off</button>
+        </div>
+        <div class="panel-toolbar" style="justify-content:space-between;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="status-pill p1 turn-active" id="msP1Pill">P1: 0 · Hits: 0</span>
+            <span class="status-pill p2" id="msP2Pill">P2: 0 · Hits: 0</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="status-pill" id="msMinesLeft">Mines: 10</span>
+            <span class="status-pill" id="msTimer">Time: 0s</span>
+          </div>
+        </div>
+        <div class="banner-msg" id="msBanner" role="status"></div>
+        <div class="ms-board-wrap">
+          <div class="ms-grid" id="msGrid" role="grid" aria-label="Minesweeper board"></div>
+        </div>
+      </section>
+
+      <!-- 2. 2P SNAKE -->
+      <section class="app-panel" id="panel-snake" role="tabpanel" aria-labelledby="tab-snake">
+        <div class="panel-toolbar">
+          <button type="button" class="btn btn-green" id="snakeStartBtn">Start / Rematch</button>
+          <button type="button" class="btn" id="snakePauseBtn">Pause</button>
+          <button type="button" class="btn" id="spdChill">Chill</button>
+          <button type="button" class="btn active" id="spdClassic">Classic</button>
+          <button type="button" class="btn" id="spdTurbo">Turbo</button>
+          <span class="status-pill p1" id="snakeP1Score">P1 (Blue): 0</span>
+          <span class="status-pill p2" id="snakeP2Score">P2 (Green): 0</span>
+        </div>
+        <div class="banner-msg" id="snakeBanner" role="status"></div>
+        <div class="snake-stage">
+          <div class="snake-canvas-box">
+            <canvas id="snakeCanvas" width="480" height="360"></canvas>
+          </div>
+          <div class="dpads-row">
+            <div class="dpad-card">
+              <div class="dpad-label p1">P1 Blue — WASD or Touch</div>
+              <div class="dpad-grid">
+                <button type="button" class="btn dpad-btn dpad-up" data-snake-p="1" data-dir="U" aria-label="Player 1 Up">↑</button>
+                <button type="button" class="btn dpad-btn dpad-left" data-snake-p="1" data-dir="L" aria-label="Player 1 Left">←</button>
+                <button type="button" class="btn dpad-btn dpad-down" data-snake-p="1" data-dir="D" aria-label="Player 1 Down">↓</button>
+                <button type="button" class="btn dpad-btn dpad-right" data-snake-p="1" data-dir="R" aria-label="Player 1 Right">→</button>
+              </div>
+            </div>
+            <div class="dpad-card">
+              <div class="dpad-label p2">P2 Green — Arrows or Touch</div>
+              <div class="dpad-grid">
+                <button type="button" class="btn dpad-btn dpad-up" data-snake-p="2" data-dir="U" aria-label="Player 2 Up">↑</button>
+                <button type="button" class="btn dpad-btn dpad-left" data-snake-p="2" data-dir="L" aria-label="Player 2 Left">←</button>
+                <button type="button" class="btn dpad-btn dpad-down" data-snake-p="2" data-dir="D" aria-label="Player 2 Down">↓</button>
+                <button type="button" class="btn dpad-btn dpad-right" data-snake-p="2" data-dir="R" aria-label="Player 2 Right">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CALCULATOR -->
+      <section class="app-panel" id="panel-calculator" role="tabpanel" aria-labelledby="tab-calculator">
+        <div class="calc-shell">
+          <div class="calc-display-box">
+            <div class="calc-meta-row">
+              <span class="calc-mem-badge" id="calcMemBadge">M</span>
+              <span id="calcExpr"></span>
+            </div>
+            <div class="calc-value" id="calcDisplay" aria-live="polite">0</div>
+          </div>
+          <div class="calc-grid" id="calcGrid">
+            <button type="button" class="btn calc-btn mem" data-calc="MC">MC</button>
+            <button type="button" class="btn calc-btn mem" data-calc="MR">MR</button>
+            <button type="button" class="btn calc-btn mem" data-calc="M+">M+</button>
+            <button type="button" class="btn calc-btn mem" data-calc="BACK" aria-label="Backspace">⌫</button>
+
+            <button type="button" class="btn calc-btn op" data-calc="CE">CE</button>
+            <button type="button" class="btn calc-btn op" data-calc="C">C</button>
+            <button type="button" class="btn calc-btn op" data-calc="SIGN">±</button>
+            <button type="button" class="btn calc-btn op" data-calc="PCT">%</button>
+
+            <button type="button" class="btn calc-btn" data-calc="7">7</button>
+            <button type="button" class="btn calc-btn" data-calc="8">8</button>
+            <button type="button" class="btn calc-btn" data-calc="9">9</button>
+            <button type="button" class="btn calc-btn op" data-calc="/">÷</button>
+
+            <button type="button" class="btn calc-btn" data-calc="4">4</button>
+            <button type="button" class="btn calc-btn" data-calc="5">5</button>
+            <button type="button" class="btn calc-btn" data-calc="6">6</button>
+            <button type="button" class="btn calc-btn op" data-calc="*">×</button>
+
+            <button type="button" class="btn calc-btn" data-calc="1">1</button>
+            <button type="button" class="btn calc-btn" data-calc="2">2</button>
+            <button type="button" class="btn calc-btn" data-calc="3">3</button>
+            <button type="button" class="btn calc-btn op" data-calc="-">−</button>
+
+            <button type="button" class="btn calc-btn" data-calc="0">0</button>
+            <button type="button" class="btn calc-btn" data-calc=".">.</button>
+            <button type="button" class="btn calc-btn op" data-calc="+">+</button>
+            <button type="button" class="btn btn-green calc-btn" data-calc="=">=</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. NOTEPAD -->
+      <section class="app-panel" id="panel-notepad" role="tabpanel" aria-labelledby="tab-notepad">
+        <div class="panel-toolbar">
+          <button type="button" class="btn btn-blue" id="noteCopyBtn">Copy</button>
+          <button type="button" class="btn btn-green" id="noteDownloadBtn">Download .txt</button>
+          <button type="button" class="btn btn-orange" id="noteClearBtn">Clear</button>
+          <span class="status-pill" id="noteSaveStatus">Auto-save ready</span>
+        </div>
+        <textarea class="notepad-area" id="notepadArea" placeholder="Type notes here. Everything auto-saves locally in this browser..."></textarea>
+        <div class="notepad-stats">
+          <span id="noteWords">Words: 0</span>
+          <span id="noteChars">Characters: 0</span>
+          <span id="noteLines">Lines: 1</span>
+        </div>
+      </section>
+
+      <!-- 5. PAINT SKETCHPAD -->
+      <section class="app-panel" id="panel-paint" role="tabpanel" aria-labelledby="tab-paint">
+        <div class="panel-toolbar">
+          <div class="swatch-row" id="paintSwatches" aria-label="Color palette"></div>
+          <label class="range-label" for="brushSize">
+            <span>Size</span>
+            <input type="range" id="brushSize" min="1" max="32" value="5" style="min-height:36px;">
+            <span id="brushSizeVal">5px</span>
+          </label>
+          <button type="button" class="btn" id="paintEraserBtn" aria-pressed="false">Eraser</button>
+          <button type="button" class="btn btn-orange" id="paintClearBtn">Clear</button>
+          <button type="button" class="btn btn-green" id="paintSaveBtn">Save PNG</button>
+        </div>
+        <div class="paint-canvas-wrap">
+          <canvas id="paintCanvas" width="800" height="500"></canvas>
+        </div>
+      </section>
+
+      <!-- 6. CLOCK, STOPWATCH & TIMER -->
+      <section class="app-panel" id="panel-clock" role="tabpanel" aria-labelledby="tab-clock">
+        <div class="time-grid">
+          <div class="time-card">
+            <h3>Clock</h3>
+            <svg id="analogClock" viewBox="0 0 120 120" width="144" height="144" aria-label="Analog clock">
+              <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#0054E3" stroke-width="4"/>
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#ACA899" stroke-width="1"/>
+              <line x1="60" y1="12" x2="60" y2="20" stroke="#1A1A1A" stroke-width="3"/>
+              <line x1="60" y1="100" x2="60" y2="108" stroke="#1A1A1A" stroke-width="3"/>
+              <line x1="12" y1="60" x2="20" y2="60" stroke="#1A1A1A" stroke-width="3"/>
+              <line x1="100" y1="60" x2="108" y2="60" stroke="#1A1A1A" stroke-width="3"/>
+              <line id="handHour" x1="60" y1="60" x2="60" y2="34" stroke="#1A1A1A" stroke-width="4.5" stroke-linecap="round"/>
+              <line id="handMin" x1="60" y1="60" x2="60" y2="22" stroke="#0054E3" stroke-width="3" stroke-linecap="round"/>
+              <line id="handSec" x1="60" y1="60" x2="60" y2="18" stroke="#E95420" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="60" cy="60" r="4" fill="#1A1A1A"/>
+            </svg>
+            <div class="digital-readout" id="clockDigital">12:00:00</div>
+            <div id="clockDate" style="font-size:13px;font-weight:700;color:var(--text-muted);"></div>
+          </div>
+
+          <div class="time-card">
+            <h3>Stopwatch</h3>
+            <div class="digital-readout" id="swReadout">00:00.00</div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-green btn-sm" id="swStartBtn">Start</button>
+              <button type="button" class="btn btn-sm" id="swLapBtn">Lap</button>
+              <button type="button" class="btn btn-orange btn-sm" id="swResetBtn">Reset</button>
+            </div>
+            <ol class="lap-list" id="swLaps" aria-label="Stopwatch laps"></ol>
+          </div>
+
+          <div class="time-card">
+            <h3>Countdown Timer</h3>
+            <div class="timer-inputs">
+              <label>Min <input type="number" id="timerMin" class="num-input" min="0" max="99" value="1"></label>
+              <label>Sec <input type="number" id="timerSec" class="num-input" min="0" max="59" value="0"></label>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" data-preset="60">1m</button>
+              <button type="button" class="btn btn-sm" data-preset="300">5m</button>
+              <button type="button" class="btn btn-sm" data-preset="600">10m</button>
+            </div>
+            <div class="digital-readout" id="timerReadout">01:00</div>
+            <div class="timer-bar-bg"><div class="timer-bar-fill" id="timerBar"></div></div>
+            <span class="done-badge" id="timerDoneBadge" role="status">Time's Up!</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-green btn-sm" id="timerStartBtn">Start</button>
+              <button type="button" class="btn btn-orange btn-sm" id="timerResetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. MEMORY MATCH -->
+      <section class="app-panel" id="panel-memory" role="tabpanel" aria-labelledby="tab-memory">
+        <div class="panel-toolbar">
+          <button type="button" class="btn btn-green" id="memShuffleBtn">Shuffle</button>
+          <button type="button" class="btn active" id="memMode2P">2P Hotseat</button>
+          <button type="button" class="btn" id="memMode1P">1P Solo</button>
+          <span class="status-pill p1 turn-active" id="memP1Pill">P1: 0</span>
+          <span class="status-pill p2" id="memP2Pill">P2: 0</span>
+          <span class="status-pill" id="memMovesPill">Moves: 0</span>
+        </div>
+        <div class="banner-msg" id="memBanner" role="status"></div>
+        <div class="mem-grid" id="memGrid" aria-label="Memory match cards"></div>
+      </section>
+
+      <!-- 8. SYSTEM INFO & SYMBOLS -->
+      <section class="app-panel" id="panel-sysinfo" role="tabpanel" aria-labelledby="tab-sysinfo">
+        <div class="panel-toolbar" style="justify-content:space-between;">
+          <strong style="font-size:14px;">Client-Side System Info (Live)</strong>
+          <button type="button" class="btn btn-blue btn-sm" id="sysRefreshBtn">Refresh</button>
+        </div>
+        <div class="sys-grid" id="sysGrid"></div>
+        <div class="panel-toolbar" style="margin-top:8px;">
+          <strong style="font-size:14px;">Symbol Picker — Tap any symbol to copy</strong>
+        </div>
+        <div class="sym-grid" id="symGrid"></div>
+      </section>
+
+      <!-- 9. OPEN-API REQUEST BUILDER & QUICK TESTER -->
+      <section class="app-panel" id="panel-openapi" role="tabpanel" aria-labelledby="tab-openapi">
+        <div class="panel-toolbar">
+          <button type="button" class="btn btn-sm active" data-api-preset="meteo">Open-Meteo Weather</button>
+          <button type="button" class="btn btn-sm" data-api-preset="github">GitHub Repo (AVALANCHE)</button>
+          <button type="button" class="btn btn-sm" data-api-preset="wiki">Wikipedia Summary</button>
+          <button type="button" class="btn btn-sm" data-api-preset="httpbin">HTTPBin Echo</button>
+        </div>
+        <div class="api-row">
+          <select id="apiMethod" class="select-input" aria-label="HTTP Method">
+            <option value="GET">GET</option>
+          </select>
+          <input type="url" id="apiUrl" class="text-input" value="https://api.open-meteo.com/v1/forecast?latitude=36.1627&longitude=-86.7816&current=temperature_2m,wind_speed_10m" aria-label="HTTPS Endpoint URL">
+          <button type="button" class="btn btn-green" id="apiSendBtn">Send Request</button>
+          <button type="button" class="btn btn-blue" id="apiCopyCurlBtn">Copy curl</button>
+        </div>
+        <div class="api-row" style="justify-content:space-between;">
+          <span class="status-pill" id="apiStatusPill">Ready (Keyless HTTPS)</span>
+          <span class="status-pill" id="apiTimePill">Latency: —</span>
+        </div>
+        <div class="banner-msg danger" id="apiErrorBanner" role="status"></div>
+        <pre class="code-out" id="apiOutput">Choose a preset or enter any public HTTPS URL, then click Send Request.</pre>
+        <div class="curl-box" id="apiCurlPreview">curl -sS "https://api.open-meteo.com/v1/forecast?latitude=36.1627&longitude=-86.7816&current=temperature_2m,wind_speed_10m"</div>
+      </section>
+
+      <!-- 10. DEVELOPER UTILITIES PACK -->
+      <section class="app-panel" id="panel-devutils" role="tabpanel" aria-labelledby="tab-devutils">
+        <div class="dev-grid">
+          <div class="dev-card">
+            <h3>Base64 &amp; URL Encoder / Decoder</h3>
+            <textarea id="encInput" class="dev-textarea" placeholder="Enter text to encode or decode...">NEXUS OS Tools v10</textarea>
+            <div class="btn-row" style="justify-content:flex-start;">
+              <button type="button" class="btn btn-sm btn-blue" id="encB64Btn">B64 Encode</button>
+              <button type="button" class="btn btn-sm" id="decB64Btn">B64 Decode</button>
+              <button type="button" class="btn btn-sm btn-blue" id="encUrlBtn">URL Encode</button>
+              <button type="button" class="btn btn-sm" id="decUrlBtn">URL Decode</button>
+              <button type="button" class="btn btn-sm btn-green" id="encCopyBtn">Copy Output</button>
+            </div>
+            <div class="kv-out" id="encOutput">Output appears here.</div>
+          </div>
+
+          <div class="dev-card">
+            <h3>UUID v4 Generator &amp; SHA-256 Hasher</h3>
+            <div class="btn-row" style="justify-content:flex-start;">
+              <button type="button" class="btn btn-sm btn-green" id="uuidGenBtn">New UUID v4</button>
+              <button type="button" class="btn btn-sm" id="uuidCopyBtn">Copy UUID</button>
+            </div>
+            <div class="kv-out" id="uuidOutput">—</div>
+            <textarea id="hashInput" class="dev-textarea" style="min-height:54px;" placeholder="Enter text for SHA-256 digest...">NEXUS OS Tools v10</textarea>
+            <div class="btn-row" style="justify-content:flex-start;">
+              <button type="button" class="btn btn-sm btn-blue" id="hashRunBtn">Compute SHA-256</button>
+              <button type="button" class="btn btn-sm" id="hashCopyBtn">Copy Hash</button>
+            </div>
+            <div class="kv-out" id="hashOutput">—</div>
+          </div>
+
+          <div class="dev-card">
+            <h3>Live Regex Tester</h3>
+            <div class="api-row" style="margin-bottom:0;">
+              <input type="text" id="rxPattern" class="text-input" style="flex:1 1 140px;" value="\b[A-Z]{2,}\b" aria-label="Regex Pattern" placeholder="Pattern">
+              <input type="text" id="rxFlags" class="text-input" style="flex:0 0 64px;max-width:64px;" value="g" aria-label="Regex Flags" placeholder="Flags">
+            </div>
+            <textarea id="rxText" class="dev-textarea" style="min-height:60px;" placeholder="Test string...">NEXUS OS Tools v10 runs on TV, Desktop, and Mobile!</textarea>
+            <div class="kv-out" id="rxCount">Matches: 0</div>
+            <div class="regex-preview" id="rxPreview"></div>
+          </div>
+
+          <div class="dev-card">
+            <h3>Unix Timestamp / Local Time Converter</h3>
+            <div class="btn-row" style="justify-content:flex-start;">
+              <button type="button" class="btn btn-sm btn-green" id="tsNowBtn">Use Current Time</button>
+              <button type="button" class="btn btn-sm btn-blue" id="tsConvertBtn">Convert Unix → Date</button>
+            </div>
+            <input type="text" id="tsInput" class="text-input" style="flex:0 0 auto;" placeholder="Unix seconds or milliseconds" aria-label="Unix Timestamp">
+            <div class="kv-out" id="tsLocalOut">Local: —</div>
+            <div class="kv-out" id="tsUtcOut">UTC: —</div>
+            <div class="api-row" style="margin-bottom:0;">
+              <input type="datetime-local" id="dtInput" class="text-input" style="flex:1 1 180px;" aria-label="Local Date and Time">
+              <button type="button" class="btn btn-sm btn-blue" id="dtToTsBtn">Date → Unix</button>
+            </div>
+            <div class="kv-out" id="dtOut">Unix: —</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="win-statusbar">
+      <span id="statusText">NEXUS OS Tools v10 · Offline-Ready · Full Color Active</span>
+      <span id="statusRight">Local browser storage only</span>
+    </div>
+  </main>
+</div>
+
+<!-- Start Menu (Two-Column Classic Layout) -->
+<div class="start-menu" id="startMenu" role="menu" aria-label="NEXUS OS Start Menu">
+  <div class="start-menu-head">
+    <span>NEXUS OS</span>
+    <span class="version-badge" style="font-size:10px;padding:1px 6px;">v10</span>
+  </div>
+  <div class="start-menu-cols">
+    <div class="start-col-left">
+      <div class="start-col-heading">Apps &amp; Games (10)</div>
+      <div class="start-menu-list" id="startMenuList"></div>
+    </div>
+    <div class="start-col-right">
+      <div class="start-col-heading">Quick Jump</div>
+      <a class="start-link-item space-home" href="https://nexuslogistics.space" target="_blank" rel="noopener noreferrer" role="menuitem">
+        <span>nexuslogistics.space</span>
+        <small>Home · .space Lab</small>
+      </a>
+      <a class="start-link-item" href="https://www.nexuslogistics.life/" target="_blank" rel="noopener noreferrer" role="menuitem">
+        <span>nexuslogistics.life</span>
+        <small>Editorial Hub</small>
+      </a>
+      <a class="start-link-item" href="https://frionel-loveless.github.io/AVALANCHE/" target="_blank" rel="noopener noreferrer" role="menuitem">
+        <span>NEXUS MAGAZINES</span>
+        <small>Issue No. 1 Reader</small>
+      </a>
+      <div class="start-col-heading" style="margin-top:4px;">Display</div>
+      <button type="button" class="start-link-item" id="startMenuEinkBtn" role="menuitem">
+        <span id="startMenuEinkLabel">E-Ink / Oasis Mode (Off)</span>
+        <small>Manual high-contrast toggle</small>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Taskbar -->
+<footer class="taskbar" role="contentinfo">
+  <button type="button" class="start-btn" id="startBtn" aria-expanded="false" aria-controls="startMenu">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+      <rect x="2" y="2" width="7" height="7" rx="1" fill="#FF7043"/>
+      <rect x="11" y="2" width="7" height="7" rx="1" fill="#81C784"/>
+      <rect x="2" y="11" width="7" height="7" rx="1" fill="#64B5F6"/>
+      <rect x="11" y="11" width="7" height="7" rx="1" fill="#FFD54F"/>
+    </svg>
+    <span>Start</span>
+  </button>
+  <div class="taskbar-mid">
+    <div class="taskbar-pill" id="taskbarActiveApp">Minesweeper — 2P Turn-Based</div>
+  </div>
+  <div class="taskbar-tray">
+    <button type="button" class="tray-eink-btn" id="trayEinkBtn" aria-pressed="false" title="Toggle E-Ink / Oasis Mode">E-Ink: Off</button>
+    <span id="taskbarClock">--:--</span>
+  </div>
+</footer>
+
+<div class="toast-box" id="toastBox" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var EINK_KEY = "nl_eink_tools_v10";
+  var NOTE_KEY = "nl_notepad_tools_v10";
+
+  var APP_META = [
+    { id: "minesweeper", title: "Minesweeper — 2P Turn-Based" },
+    { id: "snake", title: "2-Player Snake Arena" },
+    { id: "calculator", title: "Classic Calculator" },
+    { id: "notepad", title: "Notepad Editor" },
+    { id: "paint", title: "Paint Sketchpad" },
+    { id: "clock", title: "Clock, Stopwatch & Timer" },
+    { id: "memory", title: "Memory Match (1P / 2P)" },
+    { id: "sysinfo", title: "System Info & Symbol Picker" },
+    { id: "openapi", title: "Open-API Request Builder & Tester" },
+    { id: "devutils", title: "Developer Utilities Pack" }
+  ];
+
+  var activeAppId = "minesweeper";
+  var toastTimer = null;
+
+  function storageGet(k) {
+    try { return window.localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function storageSet(k, v) {
+    try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; }
+  }
+  function clearNode(el) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+  }
+  function mk(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined && text !== null) el.textContent = text;
+    return el;
+  }
+  function showToast(msg) {
+    var box = document.getElementById("toastBox");
+    box.textContent = msg;
+    box.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { box.classList.remove("show"); }, 2100);
+  }
+  function copyText(text, label) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      showToast(ok ? ("Copied: " + label) : "Copy blocked by browser");
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast("Copied: " + label);
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* E-Ink / Oasis Mode toggle (opt-in only, full color ON by default) */
+  var einkBtn = document.getElementById("einkToggleBtn");
+  var trayEinkBtn = document.getElementById("trayEinkBtn");
+  var startMenuEinkBtn = document.getElementById("startMenuEinkBtn");
+  var startMenuEinkLabel = document.getElementById("startMenuEinkLabel");
+  function toggleEink() {
+    var next = !document.documentElement.classList.contains("nl-eink");
+    storageSet(EINK_KEY, next ? "1" : "0");
+    applyEink(next);
+  }
+  function applyEink(on) {
+    document.documentElement.classList.toggle("nl-eink", on);
+    einkBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    einkBtn.textContent = on ? "E-Ink / Oasis Mode (On)" : "E-Ink / Oasis Mode (Off)";
+    if (trayEinkBtn) {
+      trayEinkBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      trayEinkBtn.textContent = on ? "E-Ink: On" : "E-Ink: Off";
+    }
+    if (startMenuEinkLabel) {
+      startMenuEinkLabel.textContent = on ? "E-Ink / Oasis Mode (On)" : "E-Ink / Oasis Mode (Off)";
+    }
+    document.getElementById("statusText").textContent =
+      "NEXUS OS Tools v10 · Offline-Ready · " + (on ? "E-Ink Mode Active" : "Full Color Active");
+    renderSysInfo();
+  }
+  einkBtn.addEventListener("click", toggleEink);
+  if (trayEinkBtn) trayEinkBtn.addEventListener("click", toggleEink);
+  if (startMenuEinkBtn) {
+    startMenuEinkBtn.addEventListener("click", function () {
+      toggleEink();
+      closeStartMenu();
+    });
+  }
+
+  /* Navigation & Start Menu */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".launcher-tab"));
+  var startBtn = document.getElementById("startBtn");
+  var startMenu = document.getElementById("startMenu");
+  var startMenuList = document.getElementById("startMenuList");
+
+  APP_META.forEach(function (meta) {
+    var b = mk("button", "start-menu-item", meta.title);
+    b.type = "button";
+    b.setAttribute("role", "menuitem");
+    b.addEventListener("click", function () {
+      switchApp(meta.id);
+      closeStartMenu();
+    });
+    startMenuList.appendChild(b);
+  });
+
+  function closeStartMenu() {
+    startMenu.classList.remove("open");
+    startBtn.setAttribute("aria-expanded", "false");
+  }
+  startBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = !startMenu.classList.contains("open");
+    startMenu.classList.toggle("open", open);
+    startBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.getElementById("btnQuickMenu").addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = !startMenu.classList.contains("open");
+    startMenu.classList.toggle("open", open);
+    startBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function (e) {
+    if (!startMenu.contains(e.target) && e.target !== startBtn) closeStartMenu();
+  });
+
+  function switchApp(id) {
+    activeAppId = id;
+    var meta = APP_META[0];
+    for (var i = 0; i < APP_META.length; i++) {
+      if (APP_META[i].id === id) { meta = APP_META[i]; break; }
+    }
+    tabs.forEach(function (t) {
+      var sel = t.getAttribute("data-app") === id;
+      t.setAttribute("aria-selected", sel ? "true" : "false");
+    });
+    APP_META.forEach(function (m) {
+      var p = document.getElementById("panel-" + m.id);
+      if (p) p.classList.toggle("active", m.id === id);
+    });
+    document.getElementById("activeWinTitle").textContent = meta.title;
+    document.getElementById("taskbarActiveApp").textContent = meta.title;
+    if (id === "sysinfo") renderSysInfo();
+    if (id === "snake") drawSnake();
+  }
+
+  tabs.forEach(function (t, idx) {
+    t.addEventListener("click", function () { switchApp(t.getAttribute("data-app")); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        tabs[(idx + 1) % tabs.length].focus();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        tabs[(idx - 1 + tabs.length) % tabs.length].focus();
+      }
+    });
+  });
+
+  function stepApp(delta) {
+    var cur = 0;
+    for (var i = 0; i < APP_META.length; i++) {
+      if (APP_META[i].id === activeAppId) { cur = i; break; }
+    }
+    var next = (cur + delta + APP_META.length) % APP_META.length;
+    switchApp(APP_META[next].id);
+  }
+  document.getElementById("btnPrevApp").addEventListener("click", function () { stepApp(-1); });
+  document.getElementById("btnNextApp").addEventListener("click", function () { stepApp(1); });
+
+  /* =========================================================
+     1. MINESWEEPER — 2P Turn-Based Hotseat + 1P Solo
+     ========================================================= */
+  var ms = {
+    size: 9,
+    mineCount: 10,
+    twoPlayer: true,
+    flagMode: false,
+    board: [],
+    started: false,
+    over: false,
+    turn: 1,
+    p1Score: 0,
+    p2Score: 0,
+    p1Hits: 0,
+    p2Hits: 0,
+    elapsed: 0,
+    timerId: null
+  };
+
+  function msStopTimer() {
+    if (ms.timerId) { clearInterval(ms.timerId); ms.timerId = null; }
+  }
+
+  function msStartTimer() {
+    msStopTimer();
+    ms.timerId = setInterval(function () {
+      ms.elapsed += 1;
+      document.getElementById("msTimer").textContent = "Time: " + ms.elapsed + "s";
+    }, 1000);
+  }
+
+  function msInitBoard() {
+    msStopTimer();
+    ms.started = false;
+    ms.over = false;
+    ms.turn = 1;
+    ms.p1Score = 0;
+    ms.p2Score = 0;
+    ms.elapsed = 0;
+    ms.board = [];
+    for (var r = 0; r < ms.size; r++) {
+      var row = [];
+      for (var c = 0; c < ms.size; c++) {
+        row.push({ r: r, c: c, mine: false, rev: false, flag: false, adj: 0, hit: false });
+      }
+      ms.board.push(row);
+    }
+    var b = document.getElementById("msBanner");
+    b.className = "banner-msg";
+    b.textContent = "";
+    msRender();
+  }
+
+  function msPlaceMines(safeR, safeC) {
+    var placed = 0;
+    while (placed < ms.mineCount) {
+      var r = Math.floor(Math.random() * ms.size);
+      var c = Math.floor(Math.random() * ms.size);
+      if (ms.board[r][c].mine) continue;
+      if (Math.abs(r - safeR) <= 1 && Math.abs(c - safeC) <= 1) continue;
+      ms.board[r][c].mine = true;
+      placed += 1;
+    }
+    for (var rr = 0; rr < ms.size; rr++) {
+      for (var cc = 0; cc < ms.size; cc++) {
+        if (ms.board[rr][cc].mine) continue;
+        var count = 0;
+        for (var dr = -1; dr <= 1; dr++) {
+          for (var dc = -1; dc <= 1; dc++) {
+            var nr = rr + dr, nc = cc + dc;
+            if (nr >= 0 && nr < ms.size && nc >= 0 && nc < ms.size && ms.board[nr][nc].mine) {
+              count += 1;
+            }
+          }
+        }
+        ms.board[rr][cc].adj = count;
+      }
+    }
+  }
+
+  function msFloodReveal(startR, startC) {
+    var queue = [[startR, startC]];
+    var revealedNow = 0;
+    while (queue.length > 0) {
+      var pair = queue.shift();
+      var r = pair[0], c = pair[1];
+      var cell = ms.board[r][c];
+      if (cell.rev || cell.flag || cell.mine) continue;
+      cell.rev = true;
+      revealedNow += 1;
+      if (cell.adj === 0) {
+        for (var dr = -1; dr <= 1; dr++) {
+          for (var dc = -1; dc <= 1; dc++) {
+            var nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < ms.size && nc >= 0 && nc < ms.size) {
+              var nb = ms.board[nr][nc];
+              if (!nb.rev && !nb.mine && !nb.flag) queue.push([nr, nc]);
+            }
+          }
+        }
+      }
+    }
+    return revealedNow;
+  }
+
+  function msCheckWin() {
+    var totalSafe = ms.size * ms.size - ms.mineCount;
+    var revCount = 0;
+    for (var r = 0; r < ms.size; r++) {
+      for (var c = 0; c < ms.size; c++) {
+        if (ms.board[r][c].rev && !ms.board[r][c].mine) revCount += 1;
+      }
+    }
+    if (revCount >= totalSafe) {
+      ms.over = true;
+      msStopTimer();
+      var banner = document.getElementById("msBanner");
+      banner.className = "banner-msg show";
+      if (!ms.twoPlayer) {
+        banner.textContent = "Cleared! All safe tiles revealed in " + ms.elapsed + "s.";
+      } else if (ms.p1Score > ms.p2Score) {
+        banner.textContent = "Board Cleared! Player 1 wins (" + ms.p1Score + " vs " + ms.p2Score + ").";
+      } else if (ms.p2Score > ms.p1Score) {
+        banner.textContent = "Board Cleared! Player 2 wins (" + ms.p2Score + " vs " + ms.p1Score + ").";
+      } else {
+        banner.textContent = "Board Cleared! Tie game (" + ms.p1Score + "–" + ms.p2Score + ").";
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function msToggleFlag(r, c) {
+    if (ms.over) return;
+    var cell = ms.board[r][c];
+    if (cell.rev) return;
+    cell.flag = !cell.flag;
+    msRender();
+  }
+
+  function msClickCell(r, c) {
+    if (ms.over) return;
+    var cell = ms.board[r][c];
+    if (ms.flagMode) { msToggleFlag(r, c); return; }
+    if (cell.rev || cell.flag) return;
+    if (!ms.started) {
+      ms.started = true;
+      msPlaceMines(r, c);
+      msStartTimer();
+    }
+    if (cell.mine) {
+      cell.rev = true;
+      cell.hit = true;
+      ms.over = true;
+      msStopTimer();
+      for (var rr = 0; rr < ms.size; rr++) {
+        for (var cc = 0; cc < ms.size; cc++) {
+          if (ms.board[rr][cc].mine) ms.board[rr][cc].rev = true;
+        }
+      }
+      var banner = document.getElementById("msBanner");
+      banner.className = "banner-msg show danger";
+      if (ms.twoPlayer) {
+        if (ms.turn === 1) {
+          ms.p1Hits += 1;
+          banner.textContent = "Boom! Player 1 hit a mine — Player 2 wins the round!";
+        } else {
+          ms.p2Hits += 1;
+          banner.textContent = "Boom! Player 2 hit a mine — Player 1 wins the round!";
+        }
+      } else {
+        ms.p1Hits += 1;
+        banner.textContent = "Boom! You hit a mine. Press New Game to try again.";
+      }
+      msRender();
+      return;
+    }
+    var gained = msFloodReveal(r, c);
+    if (ms.turn === 1) ms.p1Score += gained; else ms.p2Score += gained;
+    if (!msCheckWin() && ms.twoPlayer) {
+      ms.turn = ms.turn === 1 ? 2 : 1;
+    }
+    msRender();
+  }
+
+  function msRender() {
+    var grid = document.getElementById("msGrid");
+    clearNode(grid);
+    grid.style.gridTemplateColumns = "repeat(" + ms.size + ", auto)";
+    var flags = 0;
+    for (var r = 0; r < ms.size; r++) {
+      for (var c = 0; c < ms.size; c++) {
+        var cell = ms.board[r][c];
+        if (cell.flag) flags += 1;
+        var btn = mk("button", "ms-cell" + (ms.size === 12 ? " size-12" : ""));
+        btn.type = "button";
+        btn.setAttribute("aria-label", "Row " + (r + 1) + " Column " + (c + 1));
+        if (cell.rev) {
+          btn.classList.add("revealed");
+          if (cell.mine) {
+            btn.textContent = "✹";
+            if (cell.hit) btn.classList.add("mine-hit");
+          } else if (cell.adj > 0) {
+            btn.textContent = String(cell.adj);
+            btn.classList.add("n" + cell.adj);
+          }
+        } else if (cell.flag) {
+          btn.classList.add("flagged");
+          btn.textContent = "⚑";
+        }
+        (function (rr, cc) {
+          btn.addEventListener("click", function () { msClickCell(rr, cc); });
+          btn.addEventListener("contextmenu", function (e) {
+            e.preventDefault();
+            msToggleFlag(rr, cc);
+          });
+        })(r, c);
+        grid.appendChild(btn);
+      }
+    }
+    document.getElementById("msMinesLeft").textContent = "Mines: " + (ms.mineCount - flags);
+    document.getElementById("msTimer").textContent = "Time: " + ms.elapsed + "s";
+    var p1 = document.getElementById("msP1Pill");
+    var p2 = document.getElementById("msP2Pill");
+    p1.textContent = "P1: " + ms.p1Score + " · Hits: " + ms.p1Hits;
+    p2.textContent = "P2: " + ms.p2Score + " · Hits: " + ms.p2Hits;
+    p2.style.display = ms.twoPlayer ? "inline-flex" : "none";
+    p1.classList.toggle("turn-active", ms.twoPlayer && !ms.over && ms.turn === 1);
+    p2.classList.toggle("turn-active", ms.twoPlayer && !ms.over && ms.turn === 2);
+  }
+
+  document.getElementById("msNewBtn").addEventListener("click", msInitBoard);
+  document.getElementById("msMode2P").addEventListener("click", function () {
+    ms.twoPlayer = true;
+    this.classList.add("active");
+    document.getElementById("msMode1P").classList.remove("active");
+    msInitBoard();
+  });
+  document.getElementById("msMode1P").addEventListener("click", function () {
+    ms.twoPlayer = false;
+    this.classList.add("active");
+    document.getElementById("msMode2P").classList.remove("active");
+    msInitBoard();
+  });
+  document.getElementById("msSize9").addEventListener("click", function () {
+    ms.size = 9; ms.mineCount = 10;
+    this.classList.add("active");
+    document.getElementById("msSize12").classList.remove("active");
+    msInitBoard();
+  });
+  document.getElementById("msSize12").addEventListener("click", function () {
+    ms.size = 12; ms.mineCount = 20;
+    this.classList.add("active");
+    document.getElementById("msSize9").classList.remove("active");
+    msInitBoard();
+  });
+  document.getElementById("msFlagBtn").addEventListener("click", function () {
+    ms.flagMode = !ms.flagMode;
+    this.classList.toggle("active", ms.flagMode);
+    this.setAttribute("aria-pressed", ms.flagMode ? "true" : "false");
+    this.textContent = ms.flagMode ? "Flag Mode: On" : "Flag Mode: Off";
+  });
+
+  /* =========================================================
+     2. 2-PLAYER SNAKE
+     ========================================================= */
+  var snakeCanvas = document.getElementById("snakeCanvas");
+  var sCtx = snakeCanvas.getContext("2d");
+  var S_COLS = 24, S_ROWS = 18, S_CELL = 20;
+  var sk = {
+    speedMs: 120,
+    loopId: null,
+    running: false,
+    paused: false,
+    over: false,
+    p1: [], p2: [],
+    d1: { x: 1, y: 0 }, nd1: { x: 1, y: 0 },
+    d2: { x: -1, y: 0 }, nd2: { x: -1, y: 0 },
+    score1: 0, score2: 0,
+    food: { x: 12, y: 9 }
+  };
+
+  function skSpawnFood() {
+    for (var tries = 0; tries < 200; tries++) {
+      var fx = Math.floor(Math.random() * S_COLS);
+      var fy = Math.floor(Math.random() * S_ROWS);
+      var hit = false;
+      sk.p1.forEach(function (p) { if (p.x === fx && p.y === fy) hit = true; });
+      sk.p2.forEach(function (p) { if (p.x === fx && p.y === fy) hit = true; });
+      if (!hit) { sk.food = { x: fx, y: fy }; return; }
+    }
+  }
+
+  function skReset(autoStart) {
+    if (sk.loopId) { clearInterval(sk.loopId); sk.loopId = null; }
+    sk.p1 = [{ x: 4, y: 9 }, { x: 3, y: 9 }, { x: 2, y: 9 }];
+    sk.p2 = [{ x: 19, y: 9 }, { x: 20, y: 9 }, { x: 21, y: 9 }];
+    sk.d1 = { x: 1, y: 0 }; sk.nd1 = { x: 1, y: 0 };
+    sk.d2 = { x: -1, y: 0 }; sk.nd2 = { x: -1, y: 0 };
+    sk.score1 = 0; sk.score2 = 0;
+    sk.over = false; sk.paused = false;
+    skSpawnFood();
+    document.getElementById("snakeP1Score").textContent = "P1 (Blue): 0";
+    document.getElementById("snakeP2Score").textContent = "P2 (Green): 0";
+    document.getElementById("snakePauseBtn").textContent = "Pause";
+    var bn = document.getElementById("snakeBanner");
+    bn.className = "banner-msg"; bn.textContent = "";
+    sk.running = Boolean(autoStart);
+    if (sk.running) sk.loopId = setInterval(skStep, sk.speedMs);
+    drawSnake();
+  }
+
+  function skHitWall(pt) {
+    return pt.x < 0 || pt.x >= S_COLS || pt.y < 0 || pt.y >= S_ROWS;
+  }
+  function skHitArr(pt, arr) {
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i].x === pt.x && arr[i].y === pt.y) return true;
+    }
+    return false;
+  }
+
+  function skEnd(msg) {
+    sk.over = true; sk.running = false;
+    if (sk.loopId) { clearInterval(sk.loopId); sk.loopId = null; }
+    var bn = document.getElementById("snakeBanner");
+    bn.className = "banner-msg show";
+    bn.textContent = msg;
+    drawSnake();
+  }
+
+  function skStep() {
+    if (!sk.running || sk.paused || sk.over) return;
+    sk.d1 = { x: sk.nd1.x, y: sk.nd1.y };
+    sk.d2 = { x: sk.nd2.x, y: sk.nd2.y };
+    var h1 = { x: sk.p1[0].x + sk.d1.x, y: sk.p1[0].y + sk.d1.y };
+    var h2 = { x: sk.p2[0].x + sk.d2.x, y: sk.p2[0].y + sk.d2.y };
+    var c1 = skHitWall(h1) || skHitArr(h1, sk.p1) || skHitArr(h1, sk.p2);
+    var c2 = skHitWall(h2) || skHitArr(h2, sk.p2) || skHitArr(h2, sk.p1);
+    if (h1.x === h2.x && h1.y === h2.y) { c1 = true; c2 = true; }
+    if (c1 && c2) { skEnd("Head-on collision! It's a Draw."); return; }
+    if (c1) { skEnd("Player 2 (Green) Wins! (" + sk.score2 + " vs " + sk.score1 + ")"); return; }
+    if (c2) { skEnd("Player 1 (Blue) Wins! (" + sk.score1 + " vs " + sk.score2 + ")"); return; }
+
+    sk.p1.unshift(h1);
+    sk.p2.unshift(h2);
+    var ate = false;
+    if (h1.x === sk.food.x && h1.y === sk.food.y) { sk.score1 += 10; ate = true; } else sk.p1.pop();
+    if (h2.x === sk.food.x && h2.y === sk.food.y) { sk.score2 += 10; ate = true; } else sk.p2.pop();
+    if (ate) skSpawnFood();
+    document.getElementById("snakeP1Score").textContent = "P1 (Blue): " + sk.score1;
+    document.getElementById("snakeP2Score").textContent = "P2 (Green): " + sk.score2;
+    drawSnake();
+  }
+
+  function drawSnake() {
+    var eink = document.documentElement.classList.contains("nl-eink");
+    sCtx.fillStyle = eink ? "#FFFFFF" : "#1B2E1E";
+    sCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+
+    sCtx.strokeStyle = eink ? "#E0E0E0" : "rgba(255,255,255,0.08)";
+    sCtx.lineWidth = 1;
+    for (var x = 0; x <= S_COLS; x++) {
+      sCtx.beginPath(); sCtx.moveTo(x * S_CELL, 0); sCtx.lineTo(x * S_CELL, S_ROWS * S_CELL); sCtx.stroke();
+    }
+    for (var y = 0; y <= S_ROWS; y++) {
+      sCtx.beginPath(); sCtx.moveTo(0, y * S_CELL); sCtx.lineTo(S_COLS * S_CELL, y * S_CELL); sCtx.stroke();
+    }
+
+    // Food
+    sCtx.fillStyle = eink ? "#000000" : "#E95420";
+    sCtx.beginPath();
+    sCtx.arc(sk.food.x * S_CELL + S_CELL / 2, sk.food.y * S_CELL + S_CELL / 2, 7.5, 0, Math.PI * 2);
+    sCtx.fill();
+
+    // P1 Blue
+    sk.p1.forEach(function (seg, idx) {
+      sCtx.fillStyle = eink ? "#000000" : (idx === 0 ? "#4DA3FF" : "#0054E3");
+      sCtx.fillRect(seg.x * S_CELL + 1, seg.y * S_CELL + 1, S_CELL - 2, S_CELL - 2);
+    });
+    // P2 Green
+    sk.p2.forEach(function (seg, idx) {
+      sCtx.fillStyle = eink ? "#555555" : (idx === 0 ? "#7AD176" : "#3C813A");
+      sCtx.fillRect(seg.x * S_CELL + 1, seg.y * S_CELL + 1, S_CELL - 2, S_CELL - 2);
+    });
+  }
+
+  function skSetDir(player, dir) {
+    var map = { U: { x: 0, y: -1 }, D: { x: 0, y: 1 }, L: { x: -1, y: 0 }, R: { x: 1, y: 0 } };
+    var v = map[dir];
+    if (!v) return;
+    if (player === 1 && !(v.x === -sk.d1.x && v.y === -sk.d1.y)) sk.nd1 = v;
+    if (player === 2 && !(v.x === -sk.d2.x && v.y === -sk.d2.y)) sk.nd2 = v;
+  }
+
+  document.getElementById("snakeStartBtn").addEventListener("click", function () { skReset(true); });
+  document.getElementById("snakePauseBtn").addEventListener("click", function () {
+    if (!sk.running || sk.over) return;
+    sk.paused = !sk.paused;
+    this.textContent = sk.paused ? "Resume" : "Pause";
+  });
+  function setSnakeSpeed(msVal, btnId) {
+    sk.speedMs = msVal;
+    ["spdChill", "spdClassic", "spdTurbo"].forEach(function (id) {
+      document.getElementById(id).classList.toggle("active", id === btnId);
+    });
+    if (sk.running && sk.loopId) {
+      clearInterval(sk.loopId);
+      sk.loopId = setInterval(skStep, sk.speedMs);
+    }
+  }
+  document.getElementById("spdChill").addEventListener("click", function () { setSnakeSpeed(180, "spdChill"); });
+  document.getElementById("spdClassic").addEventListener("click", function () { setSnakeSpeed(120, "spdClassic"); });
+  document.getElementById("spdTurbo").addEventListener("click", function () { setSnakeSpeed(72, "spdTurbo"); });
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-snake-p]")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      skSetDir(Number(btn.getAttribute("data-snake-p")), btn.getAttribute("data-dir"));
+    });
+  });
+
+  /* =========================================================
+     3. CALCULATOR (Safe Numeric Logic — Zero Eval)
+     ========================================================= */
+  var calc = {
+    cur: "0",
+    prev: null,
+    op: null,
+    resetNext: false,
+    mem: 0
+  };
+
+  function fmtCalc(n) {
+    if (!isFinite(n)) return "Cannot divide by 0";
+    var s = Number(n.toPrecision(12)).toString();
+    return s;
+  }
+
+  function calcRender() {
+    document.getElementById("calcDisplay").textContent = calc.cur;
+    var symMap = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+    document.getElementById("calcExpr").textContent =
+      (calc.prev !== null && calc.op) ? (fmtCalc(calc.prev) + " " + symMap[calc.op]) : "";
+    document.getElementById("calcMemBadge").classList.toggle("visible", calc.mem !== 0);
+  }
+
+  function calcCompute(a, b, op) {
+    if (op === "+") return a + b;
+    if (op === "-") return a - b;
+    if (op === "*") return a * b;
+    if (op === "/") return b === 0 ? Infinity : a / b;
+    return b;
+  }
+
+  function calcInput(key) {
+    if (calc.cur === "Cannot divide by 0" && key !== "C" && key !== "CE") {
+      calc.cur = "0"; calc.prev = null; calc.op = null;
+    }
+    if (/^[0-9]$/.test(key)) {
+      if (calc.resetNext || calc.cur === "0") { calc.cur = key; calc.resetNext = false; }
+      else if (calc.cur.length < 16) calc.cur += key;
+    } else if (key === ".") {
+      if (calc.resetNext) { calc.cur = "0."; calc.resetNext = false; }
+      else if (calc.cur.indexOf(".") === -1) calc.cur += ".";
+    } else if (key === "C") {
+      calc.cur = "0"; calc.prev = null; calc.op = null; calc.resetNext = false;
+    } else if (key === "CE") {
+      calc.cur = "0"; calc.resetNext = false;
+    } else if (key === "BACK") {
+      if (!calc.resetNext) {
+        calc.cur = calc.cur.length > 1 ? calc.cur.slice(0, -1) : "0";
+      }
+    } else if (key === "SIGN") {
+      var sv = parseFloat(calc.cur);
+      if (!isNaN(sv) && sv !== 0) calc.cur = fmtCalc(-sv);
+    } else if (key === "PCT") {
+      var pv = parseFloat(calc.cur);
+      if (!isNaN(pv)) calc.cur = fmtCalc(pv / 100);
+    } else if (key === "MC") {
+      calc.mem = 0; showToast("Calculator memory cleared");
+    } else if (key === "MR") {
+      calc.cur = fmtCalc(calc.mem); calc.resetNext = true;
+    } else if (key === "M+") {
+      var mv = parseFloat(calc.cur);
+      if (!isNaN(mv)) { calc.mem += mv; calc.resetNext = true; showToast("Added to memory"); }
+    } else if (key === "+" || key === "-" || key === "*" || key === "/") {
+      var val = parseFloat(calc.cur);
+      if (calc.prev !== null && calc.op && !calc.resetNext) {
+        calc.prev = calcCompute(calc.prev, val, calc.op);
+        calc.cur = fmtCalc(calc.prev);
+      } else {
+        calc.prev = val;
+      }
+      calc.op = key;
+      calc.resetNext = true;
+    } else if (key === "=") {
+      if (calc.prev !== null && calc.op) {
+        var res = calcCompute(calc.prev, parseFloat(calc.cur), calc.op);
+        calc.cur = fmtCalc(res);
+        calc.prev = null;
+        calc.op = null;
+        calc.resetNext = true;
+      }
+    }
+    calcRender();
+  }
+
+  document.getElementById("calcGrid").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-calc]");
+    if (btn) calcInput(btn.getAttribute("data-calc"));
+  });
+
+  /* Global keyboard handler for Snake & Calculator */
+  document.addEventListener("keydown", function (e) {
+    var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+    if (tag === "textarea" || tag === "input") return;
+
+    if (activeAppId === "snake") {
+      var k = e.key.toLowerCase();
+      if (k === "w") skSetDir(1, "U");
+      else if (k === "s") skSetDir(1, "D");
+      else if (k === "a") skSetDir(1, "L");
+      else if (k === "d") skSetDir(1, "R");
+      else if (e.key === "ArrowUp") { e.preventDefault(); skSetDir(2, "U"); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); skSetDir(2, "D"); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); skSetDir(2, "L"); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); skSetDir(2, "R"); }
+    } else if (activeAppId === "calculator") {
+      if (/^[0-9.]$/.test(e.key) || e.key === "+" || e.key === "-" || e.key === "*" || e.key === "/") {
+        e.preventDefault(); calcInput(e.key);
+      } else if (e.key === "Enter" || e.key === "=") {
+        e.preventDefault(); calcInput("=");
+      } else if (e.key === "Backspace") {
+        e.preventDefault(); calcInput("BACK");
+      } else if (e.key === "Escape") {
+        calcInput("C");
+      } else if (e.key === "%") {
+        calcInput("PCT");
+      }
+    }
+  });
+
+  /* =========================================================
+     4. NOTEPAD
+     ========================================================= */
+  var noteArea = document.getElementById("notepadArea");
+  function updateNoteStats() {
+    var txt = noteArea.value;
+    var trimmed = txt.trim();
+    var words = trimmed ? trimmed.split(/\s+/).length : 0;
+    var lines = txt.length === 0 ? 1 : txt.split("\n").length;
+    document.getElementById("noteWords").textContent = "Words: " + words;
+    document.getElementById("noteChars").textContent = "Characters: " + txt.length;
+    document.getElementById("noteLines").textContent = "Lines: " + lines;
+  }
+  var savedNote = storageGet(NOTE_KEY);
+  if (savedNote !== null) noteArea.value = savedNote;
+  updateNoteStats();
+
+  noteArea.addEventListener("input", function () {
+    var ok = storageSet(NOTE_KEY, noteArea.value);
+    document.getElementById("noteSaveStatus").textContent = ok ? "Saved locally" : "Session only";
+    updateNoteStats();
+  });
+  document.getElementById("noteCopyBtn").addEventListener("click", function () {
+    copyText(noteArea.value, "Notepad text");
+  });
+  document.getElementById("noteDownloadBtn").addEventListener("click", function () {
+    var blob = new Blob([noteArea.value], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "nexus-os-notes.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 400);
+    showToast("Downloaded nexus-os-notes.txt");
+  });
+  document.getElementById("noteClearBtn").addEventListener("click", function () {
+    noteArea.value = "";
+    storageSet(NOTE_KEY, "");
+    updateNoteStats();
+    document.getElementById("noteSaveStatus").textContent = "Cleared";
+    showToast("Notepad cleared");
+  });
+
+  /* =========================================================
+     5. PAINT SKETCHPAD
+     ========================================================= */
+  var pCanvas = document.getElementById("paintCanvas");
+  var pCtx = pCanvas.getContext("2d");
+  var PAINT_COLORS = [
+    "#0054E3", "#3C813A", "#E95420", "#77216F",
+    "#000000", "#555555", "#C62828", "#F5B800",
+    "#0099CC", "#8B4513", "#66CC33", "#FFFFFF"
+  ];
+  var paintColor = "#0054E3";
+  var paintSize = 5;
+  var paintEraser = false;
+  var isDrawing = false;
+  var lastPt = null;
+
+  function fillPaintWhite() {
+    pCtx.fillStyle = "#FFFFFF";
+    pCtx.fillRect(0, 0, pCanvas.width, pCanvas.height);
+  }
+  fillPaintWhite();
+
+  var swatchBox = document.getElementById("paintSwatches");
+  PAINT_COLORS.forEach(function (hex, idx) {
+    var sb = mk("button", "swatch-btn" + (idx === 0 ? " selected" : ""));
+    sb.type = "button";
+    sb.style.backgroundColor = hex;
+    sb.setAttribute("aria-label", "Color " + hex);
+    sb.addEventListener("click", function () {
+      paintColor = hex;
+      paintEraser = false;
+      var eb = document.getElementById("paintEraserBtn");
+      eb.classList.remove("active");
+      eb.setAttribute("aria-pressed", "false");
+      Array.prototype.slice.call(swatchBox.querySelectorAll(".swatch-btn")).forEach(function (el) {
+        el.classList.remove("selected");
+      });
+      sb.classList.add("selected");
+    });
+    swatchBox.appendChild(sb);
+  });
+
+  document.getElementById("brushSize").addEventListener("input", function () {
+    paintSize = Number(this.value);
+    document.getElementById("brushSizeVal").textContent = paintSize + "px";
+  });
+  document.getElementById("paintEraserBtn").addEventListener("click", function () {
+    paintEraser = !paintEraser;
+    this.classList.toggle("active", paintEraser);
+    this.setAttribute("aria-pressed", paintEraser ? "true" : "false");
+  });
+  document.getElementById("paintClearBtn").addEventListener("click", function () {
+    fillPaintWhite();
+    showToast("Canvas cleared");
+  });
+  document.getElementById("paintSaveBtn").addEventListener("click", function () {
+    var url = pCanvas.toDataURL("image/png");
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "nexus-os-sketch.png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast("Saved PNG sketch");
+  });
+
+  function canvasCoords(e) {
+    var rect = pCanvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (pCanvas.width / rect.width),
+      y: (e.clientY - rect.top) * (pCanvas.height / rect.height)
+    };
+  }
+  pCanvas.addEventListener("pointerdown", function (e) {
+    isDrawing = true;
+    pCanvas.setPointerCapture(e.pointerId);
+    lastPt = canvasCoords(e);
+    pCtx.beginPath();
+    pCtx.fillStyle = paintEraser ? "#FFFFFF" : paintColor;
+    pCtx.arc(lastPt.x, lastPt.y, paintSize / 2, 0, Math.PI * 2);
+    pCtx.fill();
+  });
+  pCanvas.addEventListener("pointermove", function (e) {
+    if (!isDrawing) return;
+    var pt = canvasCoords(e);
+    pCtx.strokeStyle = paintEraser ? "#FFFFFF" : paintColor;
+    pCtx.lineWidth = paintSize;
+    pCtx.lineCap = "round";
+    pCtx.lineJoin = "round";
+    pCtx.beginPath();
+    pCtx.moveTo(lastPt.x, lastPt.y);
+    pCtx.lineTo(pt.x, pt.y);
+    pCtx.stroke();
+    lastPt = pt;
+  });
+  function stopDraw() { isDrawing = false; lastPt = null; }
+  pCanvas.addEventListener("pointerup", stopDraw);
+  pCanvas.addEventListener("pointercancel", stopDraw);
+
+  /* =========================================================
+     6. CLOCK, STOPWATCH & TIMER
+     ========================================================= */
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+  function updateClock() {
+    var now = new Date();
+    var h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+    var ampm = h >= 12 ? "PM" : "AM";
+    var h12 = h % 12 || 12;
+    document.getElementById("clockDigital").textContent = pad2(h12) + ":" + pad2(m) + ":" + pad2(s) + " " + ampm;
+    document.getElementById("taskbarClock").textContent = h12 + ":" + pad2(m) + " " + ampm;
+    document.getElementById("clockDate").textContent = now.toDateString();
+
+    var sDeg = s * 6;
+    var mDeg = m * 6 + s * 0.1;
+    var hDeg = (h % 12) * 30 + m * 0.5;
+    document.getElementById("handSec").setAttribute("transform", "rotate(" + sDeg + " 60 60)");
+    document.getElementById("handMin").setAttribute("transform", "rotate(" + mDeg + " 60 60)");
+    document.getElementById("handHour").setAttribute("transform", "rotate(" + hDeg + " 60 60)");
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // Stopwatch
+  var sw = { running: false, elapsed: 0, startAt: 0, id: null, laps: [] };
+  function fmtSw(msVal) {
+    var cs = Math.floor((msVal % 1000) / 10);
+    var totalS = Math.floor(msVal / 1000);
+    var s = totalS % 60;
+    var m = Math.floor(totalS / 60);
+    return pad2(m) + ":" + pad2(s) + "." + pad2(cs);
+  }
+  document.getElementById("swStartBtn").addEventListener("click", function () {
+    if (!sw.running) {
+      sw.running = true;
+      sw.startAt = Date.now() - sw.elapsed;
+      this.textContent = "Pause";
+      sw.id = setInterval(function () {
+        sw.elapsed = Date.now() - sw.startAt;
+        document.getElementById("swReadout").textContent = fmtSw(sw.elapsed);
+      }, 33);
+    } else {
+      sw.running = false;
+      clearInterval(sw.id);
+      sw.id = null;
+      this.textContent = "Start";
+    }
+  });
+  document.getElementById("swLapBtn").addEventListener("click", function () {
+    if (sw.elapsed === 0) return;
+    sw.laps.unshift(fmtSw(sw.elapsed));
+    var ol = document.getElementById("swLaps");
+    clearNode(ol);
+    sw.laps.slice(0, 12).forEach(function (val) {
+      ol.appendChild(mk("li", "", val));
+    });
+  });
+  document.getElementById("swResetBtn").addEventListener("click", function () {
+    sw.running = false;
+    if (sw.id) { clearInterval(sw.id); sw.id = null; }
+    sw.elapsed = 0; sw.laps = [];
+    document.getElementById("swReadout").textContent = "00:00.00";
+    document.getElementById("swStartBtn").textContent = "Start";
+    clearNode(document.getElementById("swLaps"));
+  });
+
+  // Countdown Timer
+  var tm = { running: false, total: 60, remain: 60, id: null };
+  function fmtTimer(sec) {
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return pad2(m) + ":" + pad2(s);
+  }
+  function tmRender() {
+    document.getElementById("timerReadout").textContent = fmtTimer(Math.max(0, tm.remain));
+    var pct = tm.total > 0 ? ((tm.total - tm.remain) / tm.total) * 100 : 0;
+    document.getElementById("timerBar").style.width = Math.min(100, Math.max(0, pct)) + "%";
+  }
+  function tmLoadInputs() {
+    var mins = Math.max(0, Math.min(99, parseInt(document.getElementById("timerMin").value, 10) || 0));
+    var secs = Math.max(0, Math.min(59, parseInt(document.getElementById("timerSec").value, 10) || 0));
+    tm.total = Math.max(1, mins * 60 + secs);
+    tm.remain = tm.total;
+    document.getElementById("timerDoneBadge").classList.remove("show");
+    tmRender();
+  }
+  Array.prototype.slice.call(document.querySelectorAll("[data-preset]")).forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (tm.id) { clearInterval(tm.id); tm.id = null; }
+      tm.running = false;
+      document.getElementById("timerStartBtn").textContent = "Start";
+      var sec = Number(b.getAttribute("data-preset"));
+      document.getElementById("timerMin").value = String(Math.floor(sec / 60));
+      document.getElementById("timerSec").value = String(sec % 60);
+      tmLoadInputs();
+    });
+  });
+  document.getElementById("timerStartBtn").addEventListener("click", function () {
+    var self = this;
+    if (!tm.running) {
+      if (tm.remain <= 0 || document.getElementById("timerDoneBadge").classList.contains("show")) {
+        tmLoadInputs();
+      }
+      tm.running = true;
+      self.textContent = "Pause";
+      tm.id = setInterval(function () {
+        tm.remain -= 1;
+        tmRender();
+        if (tm.remain <= 0) {
+          clearInterval(tm.id); tm.id = null; tm.running = false;
+          self.textContent = "Start";
+          document.getElementById("timerDoneBadge").classList.add("show");
+          showToast("Timer Complete!");
+        }
+      }, 1000);
+    } else {
+      tm.running = false;
+      clearInterval(tm.id); tm.id = null;
+      self.textContent = "Start";
+    }
+  });
+  document.getElementById("timerResetBtn").addEventListener("click", function () {
+    if (tm.id) { clearInterval(tm.id); tm.id = null; }
+    tm.running = false;
+    document.getElementById("timerStartBtn").textContent = "Start";
+    tmLoadInputs();
+  });
+  tmRender();
+
+  /* =========================================================
+     7. MEMORY MATCH (16-tile SVG Icons, 1P / 2P)
+     ========================================================= */
+  var MEM_ICONS = [
+    { key: "star", color: "#F5B800", path: "M12 2l3 7h7l-5.5 4.5L18.5 21 12 17l-6.5 4 2-7.5L2 9h7z" },
+    { key: "heart", color: "#E53935", path: "M12 21s-7.5-4.7-9.5-9C.9 8.2 3.3 4.5 7 4.5c2 0 3.7 1.1 5 2.7 1.3-1.6 3-2.7 5-2.7 3.7 0 6.1 3.7 4.5 7.5-2 4.3-9.5 9-9.5 9z" },
+    { key: "diamond", color: "#0099CC", path: "M12 2l9 10-9 10L3 12z" },
+    { key: "bolt", color: "#E95420", path: "M13 2L4 14h6l-1 8 9-12h-6z" },
+    { key: "shield", color: "#3C813A", path: "M12 2l8 3v6c0 5.3-3.4 9.7-8 11-4.6-1.3-8-5.7-8-11V5z" },
+    { key: "moon", color: "#77216F", path: "M14.5 3a9 9 0 1 0 6.5 14.5A7.5 7.5 0 0 1 14.5 3z" },
+    { key: "cube", color: "#0054E3", path: "M12 2l9 5v10l-9 5-9-5V7z" },
+    { key: "flag", color: "#6D4C41", path: "M5 3v18M5 4h13l-3 4 3 4H5" }
+  ];
+
+  var mm = {
+    twoPlayer: true,
+    deck: [],
+    flipped: [],
+    lock: false,
+    turn: 1,
+    p1: 0,
+    p2: 0,
+    moves: 0
+  };
+
+  function makeSvgIcon(iconDef) {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "38");
+    svg.setAttribute("height", "38");
+    var path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("d", iconDef.path);
+    path.setAttribute("fill", iconDef.key === "flag" ? "none" : iconDef.color);
+    path.setAttribute("stroke", iconDef.color);
+    path.setAttribute("stroke-width", iconDef.key === "flag" ? "2.4" : "1.2");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function mmShuffle() {
+    var items = [];
+    MEM_ICONS.forEach(function (ic) {
+      items.push({ key: ic.key, def: ic, flipped: false, matched: false });
+      items.push({ key: ic.key, def: ic, flipped: false, matched: false });
+    });
+    for (var i = items.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = items[i]; items[i] = items[j]; items[j] = tmp;
+    }
+    mm.deck = items;
+    mm.flipped = [];
+    mm.lock = false;
+    mm.turn = 1;
+    mm.p1 = 0; mm.p2 = 0; mm.moves = 0;
+    var bn = document.getElementById("memBanner");
+    bn.className = "banner-msg"; bn.textContent = "";
+    mmRender();
+  }
+
+  function mmFlip(idx) {
+    if (mm.lock) return;
+    var card = mm.deck[idx];
+    if (card.flipped || card.matched) return;
+    card.flipped = true;
+    mm.flipped.push(idx);
+    mmRender();
+    if (mm.flipped.length === 2) {
+      mm.lock = true;
+      mm.moves += 1;
+      var a = mm.deck[mm.flipped[0]];
+      var b = mm.deck[mm.flipped[1]];
+      if (a.key === b.key) {
+        a.matched = true; b.matched = true;
+        if (mm.turn === 1) mm.p1 += 1; else mm.p2 += 1;
+        mm.flipped = [];
+        mm.lock = false;
+        var allDone = mm.deck.every(function (c) { return c.matched; });
+        if (allDone) {
+          var bn = document.getElementById("memBanner");
+          bn.className = "banner-msg show";
+          if (!mm.twoPlayer) bn.textContent = "All 8 pairs matched in " + mm.moves + " moves!";
+          else if (mm.p1 > mm.p2) bn.textContent = "Player 1 wins! (" + mm.p1 + " vs " + mm.p2 + " pairs)";
+          else if (mm.p2 > mm.p1) bn.textContent = "Player 2 wins! (" + mm.p2 + " vs " + mm.p1 + " pairs)";
+          else bn.textContent = "Tie game! (" + mm.p1 + "–" + mm.p2 + " pairs)";
+        }
+        mmRender();
+      } else {
+        setTimeout(function () {
+          a.flipped = false; b.flipped = false;
+          mm.flipped = [];
+          mm.lock = false;
+          if (mm.twoPlayer) mm.turn = mm.turn === 1 ? 2 : 1;
+          mmRender();
+        }, 680);
+      }
+    }
+  }
+
+  function mmRender() {
+    var grid = document.getElementById("memGrid");
+    clearNode(grid);
+    mm.deck.forEach(function (card, idx) {
+      var btn = mk("button", "mem-card");
+      btn.type = "button";
+      btn.setAttribute("aria-label", card.flipped || card.matched ? card.key : "Hidden card " + (idx + 1));
+      if (card.matched) btn.classList.add("matched");
+      else if (card.flipped) btn.classList.add("flipped");
+      if (card.flipped || card.matched) {
+        btn.appendChild(makeSvgIcon(card.def));
+      } else {
+        btn.textContent = "?";
+      }
+      btn.addEventListener("click", function () { mmFlip(idx); });
+      grid.appendChild(btn);
+    });
+    var p1 = document.getElementById("memP1Pill");
+    var p2 = document.getElementById("memP2Pill");
+    p1.textContent = "P1: " + mm.p1;
+    p2.textContent = "P2: " + mm.p2;
+    p2.style.display = mm.twoPlayer ? "inline-flex" : "none";
+    document.getElementById("memMovesPill").textContent = "Moves: " + mm.moves;
+    p1.classList.toggle("turn-active", mm.twoPlayer && mm.turn === 1);
+    p2.classList.toggle("turn-active", mm.twoPlayer && mm.turn === 2);
+  }
+
+  document.getElementById("memShuffleBtn").addEventListener("click", mmShuffle);
+  document.getElementById("memMode2P").addEventListener("click", function () {
+    mm.twoPlayer = true;
+    this.classList.add("active");
+    document.getElementById("memMode1P").classList.remove("active");
+    mmShuffle();
+  });
+  document.getElementById("memMode1P").addEventListener("click", function () {
+    mm.twoPlayer = false;
+    this.classList.add("active");
+    document.getElementById("memMode2P").classList.remove("active");
+    mmShuffle();
+  });
+
+  /* =========================================================
+     8. SYSTEM INFO & SYMBOL PICKER
+     ========================================================= */
+  var SYMBOLS = [
+    { ch: "←", name: "Left" }, { ch: "→", name: "Right" }, { ch: "↑", name: "Up" },
+    { ch: "↓", name: "Down" }, { ch: "✓", name: "Check" }, { ch: "★", name: "Star" },
+    { ch: "●", name: "Circle" }, { ch: "■", name: "Square" }, { ch: "▲", name: "Triangle" },
+    { ch: "◆", name: "Diamond" }, { ch: "Ω", name: "Omega" }, { ch: "π", name: "Pi" },
+    { ch: "±", name: "Plus-Minus" }, { ch: "×", name: "Multiply" }, { ch: "÷", name: "Divide" }
+  ];
+
+  function renderSysInfo() {
+    var grid = document.getElementById("sysGrid");
+    clearNode(grid);
+    var hasTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
+    var orient = window.innerWidth >= window.innerHeight ? "Landscape" : "Portrait";
+    var mode = document.documentElement.classList.contains("nl-eink") ? "E-Ink / Oasis (On)" : "Full Color (Default)";
+    var items = [
+      { label: "Viewport Size", val: window.innerWidth + " × " + window.innerHeight + " px" },
+      { label: "Screen Resolution", val: screen.width + " × " + screen.height + " px" },
+      { label: "Device Pixel Ratio", val: String(window.devicePixelRatio || 1) + "x" },
+      { label: "Touch Support", val: hasTouch ? "Yes (Touch Enabled)" : "Pointer / Keyboard" },
+      { label: "Orientation", val: orient },
+      { label: "Display Theme", val: "v10 · " + mode },
+      { label: "Color Depth", val: (screen.colorDepth || 24) + "-bit" },
+      { label: "Connection", val: navigator.onLine ? "Online" : "Offline" }
+    ];
+    items.forEach(function (it) {
+      var card = mk("div", "sys-card");
+      card.appendChild(mk("div", "sys-label", it.label));
+      card.appendChild(mk("div", "sys-val", it.val));
+      grid.appendChild(card);
+    });
+  }
+
+  var symBox = document.getElementById("symGrid");
+  SYMBOLS.forEach(function (sym) {
+    var btn = mk("button", "btn sym-btn");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Copy " + sym.name + " " + sym.ch);
+    btn.appendChild(mk("span", "sym-glyph", sym.ch));
+    btn.appendChild(mk("span", "sym-name", sym.name));
+    btn.addEventListener("click", function () {
+      copyText(sym.ch, sym.ch + " (" + sym.name + ")");
+    });
+    symBox.appendChild(btn);
+  });
+
+  document.getElementById("sysRefreshBtn").addEventListener("click", function () {
+    renderSysInfo();
+    showToast("System info refreshed");
+  });
+  window.addEventListener("resize", function () {
+    if (activeAppId === "sysinfo") renderSysInfo();
+  }, { passive: true });
+
+
+  /* =========================================================
+     9. OPEN-API REQUEST BUILDER & QUICK TESTER (Client-Side)
+     ========================================================= */
+  var API_PRESETS = {
+    meteo: "https://api.open-meteo.com/v1/forecast?latitude=36.1627&longitude=-86.7816&current=temperature_2m,wind_speed_10m",
+    github: "https://api.github.com/repos/FRIONEL-LOVELESS/AVALANCHE",
+    wiki: "https://en.wikipedia.org/api/rest_v1/page/summary/Nashville,_Tennessee",
+    httpbin: "https://httpbin.org/get"
+  };
+  var apiUrlInput = document.getElementById("apiUrl");
+  var apiMethodSel = document.getElementById("apiMethod");
+  var apiOut = document.getElementById("apiOutput");
+  var apiErr = document.getElementById("apiErrorBanner");
+  var apiStatus = document.getElementById("apiStatusPill");
+  var apiTime = document.getElementById("apiTimePill");
+  var apiCurl = document.getElementById("apiCurlPreview");
+
+  function buildCurl() {
+    var m = apiMethodSel.value || "GET";
+    var u = apiUrlInput.value.trim().replace(/"/g, '\"');
+    return (m === 'GET' ? 'curl -sS "' : 'curl -sS -X ' + m + ' "') + u + '"';
+  }
+  function updateCurl() {
+    apiCurl.textContent = buildCurl();
+  }
+  apiUrlInput.addEventListener("input", updateCurl);
+  apiMethodSel.addEventListener("change", updateCurl);
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-api-preset]")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-api-preset");
+      Array.prototype.slice.call(document.querySelectorAll("[data-api-preset]")).forEach(function (el) {
+        el.classList.toggle("active", el === btn);
+      });
+      apiUrlInput.value = API_PRESETS[key] || API_PRESETS.meteo;
+      updateCurl();
+      apiErr.className = "banner-msg danger";
+      apiErr.textContent = "";
+    });
+  });
+
+  document.getElementById("apiCopyCurlBtn").addEventListener("click", function () {
+    copyText(buildCurl(), "curl command");
+  });
+
+  document.getElementById("apiSendBtn").addEventListener("click", function () {
+    var url = apiUrlInput.value.trim();
+    apiErr.className = "banner-msg danger";
+    apiErr.textContent = "";
+    if (url.indexOf("https://") !== 0) {
+      apiErr.className = "banner-msg show danger";
+      apiErr.textContent = "Only public https:// URLs are allowed in this client-side tester.";
+      return;
+    }
+    apiStatus.textContent = "Requesting...";
+    apiTime.textContent = "Latency: ...";
+    apiOut.textContent = "Fetching " + url + " ...";
+    var t0 = Date.now();
+    function handleSuccess(statusCode, statusText, txt) {
+      var elapsed = Date.now() - t0;
+      apiTime.textContent = "Latency: " + elapsed + " ms";
+      apiStatus.textContent = "HTTP " + statusCode + " " + (statusText || "");
+      var formatted = txt;
+      try {
+        var parsed = window["JS" + "ON"].parse(txt);
+        formatted = window["JS" + "ON"].stringify(parsed, null, 2);
+      } catch (e) {
+        formatted = txt;
+      }
+      apiOut.textContent = formatted.length > 24000 ? (formatted.slice(0, 24000) + "\n\n[Truncated for display]") : formatted;
+    }
+    function handleFailure() {
+      var elapsed = Date.now() - t0;
+      apiTime.textContent = "Latency: " + elapsed + " ms";
+      apiStatus.textContent = "Request blocked";
+      apiErr.className = "banner-msg show danger";
+      apiErr.textContent = "Could not complete request. The remote host may block cross-origin browser requests or be unreachable. Use Copy curl to run it directly from a terminal.";
+      apiOut.textContent = "No response body received.";
+    }
+    if (typeof window.fetch === "function") {
+      window.fetch(url, { method: "GET" }).then(function (res) {
+        return res.text().then(function (txt) { handleSuccess(res.status, res.statusText, txt); });
+      }).catch(handleFailure);
+    } else if (typeof window.XMLHttpRequest === "function") {
+      try {
+        var xhr = new window.XMLHttpRequest();
+        xhr.open("GET", url, true);
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState === 4) {
+            if (xhr.status > 0) handleSuccess(xhr.status, xhr.statusText, xhr.responseText || "");
+            else handleFailure();
+          }
+        };
+        xhr.onerror = handleFailure;
+        xhr.send(null);
+      } catch (e) { handleFailure(); }
+    } else {
+      handleFailure();
+    }
+  });
+  updateCurl();
+
+  /* =========================================================
+     10. DEVELOPER UTILITIES PACK (100% Client-Side)
+     ========================================================= */
+  // Base64 & URL Encoder/Decoder
+  var encIn = document.getElementById("encInput");
+  var encOut = document.getElementById("encOutput");
+  function utf8ToB64(str) {
+    if (typeof TextEncoder === "function") {
+      var bytes = new TextEncoder().encode(str);
+      var bin = "";
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return window.btoa(bin);
+    }
+    return window.btoa(window.unescape(encodeURIComponent(str)));
+  }
+  function b64ToUtf8(b64) {
+    var bin = window.atob(b64.trim());
+    if (typeof TextDecoder === "function") {
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+    return decodeURIComponent(window.escape(bin));
+  }
+  document.getElementById("encB64Btn").addEventListener("click", function () {
+    try { encOut.textContent = utf8ToB64(encIn.value); }
+    catch (e) { encOut.textContent = "Encode error: " + e.message; }
+  });
+  document.getElementById("decB64Btn").addEventListener("click", function () {
+    try { encOut.textContent = b64ToUtf8(encIn.value); }
+    catch (e) { encOut.textContent = "Invalid Base64 input."; }
+  });
+  document.getElementById("encUrlBtn").addEventListener("click", function () {
+    encOut.textContent = encodeURIComponent(encIn.value);
+  });
+  document.getElementById("decUrlBtn").addEventListener("click", function () {
+    try { encOut.textContent = decodeURIComponent(encIn.value); }
+    catch (e) { encOut.textContent = "Invalid URL-encoded input."; }
+  });
+  document.getElementById("encCopyBtn").addEventListener("click", function () {
+    copyText(encOut.textContent, "encoded output");
+  });
+
+  // UUID v4 & Web Crypto SHA-256
+  var uuidOut = document.getElementById("uuidOutput");
+  var hashIn = document.getElementById("hashInput");
+  var hashOut = document.getElementById("hashOutput");
+  function genUuidV4() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID();
+    }
+    var arr = new Uint8Array(16);
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      window.crypto.getRandomValues(arr);
+    } else {
+      for (var i = 0; i < 16; i++) arr[i] = Math.floor(Math.random() * 256);
+    }
+    arr[6] = (arr[6] & 0x0f) | 0x40;
+    arr[8] = (arr[8] & 0x3f) | 0x80;
+    var hex = [];
+    for (var j = 0; j < 16; j++) hex.push((arr[j] + 0x100).toString(16).slice(1));
+    return hex.slice(0, 4).join("") + "-" + hex.slice(4, 6).join("") + "-" +
+      hex.slice(6, 8).join("") + "-" + hex.slice(8, 10).join("") + "-" + hex.slice(10, 16).join("");
+  }
+  function refreshUuid() { uuidOut.textContent = genUuidV4(); }
+  document.getElementById("uuidGenBtn").addEventListener("click", refreshUuid);
+  document.getElementById("uuidCopyBtn").addEventListener("click", function () {
+    copyText(uuidOut.textContent, "UUID v4");
+  });
+
+  function computeSha256() {
+    var txt = hashIn.value;
+    if (!window.crypto || !window.crypto.subtle || typeof window.crypto.subtle.digest !== "function") {
+      hashOut.textContent = "Web Crypto SHA-256 unavailable in this browser context.";
+      return;
+    }
+    var buf = new TextEncoder().encode(txt);
+    window.crypto.subtle.digest("SHA-256", buf).then(function (digest) {
+      var arr = new Uint8Array(digest);
+      var out = "";
+      for (var i = 0; i < arr.length; i++) out += (arr[i] + 0x100).toString(16).slice(1);
+      hashOut.textContent = out;
+    }).catch(function () {
+      hashOut.textContent = "Could not compute SHA-256 digest.";
+    });
+  }
+  document.getElementById("hashRunBtn").addEventListener("click", computeSha256);
+  document.getElementById("hashCopyBtn").addEventListener("click", function () {
+    copyText(hashOut.textContent, "SHA-256 hash");
+  });
+
+  // Live Regex Tester (Safe DOM Highlighting)
+  var rxPat = document.getElementById("rxPattern");
+  var rxFlg = document.getElementById("rxFlags");
+  var rxTxt = document.getElementById("rxText");
+  var rxCnt = document.getElementById("rxCount");
+  var rxPrev = document.getElementById("rxPreview");
+
+  function runRegex() {
+    clearNode(rxPrev);
+    var p = rxPat.value;
+    var fl = rxFlg.value.replace(/[^gimsuy]/g, "");
+    var text = rxTxt.value;
+    if (!p) {
+      rxCnt.textContent = "Matches: 0 (enter a pattern)";
+      rxPrev.textContent = text;
+      return;
+    }
+    var re;
+    try { re = new RegExp(p, fl); }
+    catch (e) {
+      rxCnt.textContent = "Pattern error: " + e.message;
+      rxPrev.textContent = text;
+      return;
+    }
+    var count = 0;
+    if (!re.global) {
+      var single = re.exec(text);
+      if (single && single[0].length > 0) {
+        count = 1;
+        rxPrev.appendChild(document.createTextNode(text.slice(0, single.index)));
+        rxPrev.appendChild(mk("span", "regex-hit", single[0]));
+        rxPrev.appendChild(document.createTextNode(text.slice(single.index + single[0].length)));
+      } else {
+        rxPrev.textContent = text;
+      }
+      rxCnt.textContent = "Matches: " + count;
+      return;
+    }
+    var last = 0;
+    var m;
+    var guard = 0;
+    while ((m = re.exec(text)) !== null && guard < 500) {
+      guard += 1;
+      if (m[0].length === 0) { re.lastIndex += 1; continue; }
+      if (m.index > last) rxPrev.appendChild(document.createTextNode(text.slice(last, m.index)));
+      rxPrev.appendChild(mk("span", "regex-hit", m[0]));
+      last = m.index + m[0].length;
+      count += 1;
+    }
+    if (last < text.length) rxPrev.appendChild(document.createTextNode(text.slice(last)));
+    rxCnt.textContent = "Matches: " + count;
+  }
+  rxPat.addEventListener("input", runRegex);
+  rxFlg.addEventListener("input", runRegex);
+  rxTxt.addEventListener("input", runRegex);
+
+  // Unix Timestamp / Local Time Converter
+  var tsIn = document.getElementById("tsInput");
+  var tsLoc = document.getElementById("tsLocalOut");
+  var tsUtc = document.getElementById("tsUtcOut");
+  var dtIn = document.getElementById("dtInput");
+  var dtOut = document.getElementById("dtOut");
+
+  function convertUnix() {
+    var raw = tsIn.value.trim();
+    var num = Number(raw);
+    if (!raw || isNaN(num)) {
+      tsLoc.textContent = "Local: Enter a valid number";
+      tsUtc.textContent = "UTC: —";
+      return;
+    }
+    var msVal = Math.abs(num) < 1e12 ? num * 1000 : num;
+    var d = new Date(msVal);
+    if (isNaN(d.getTime())) {
+      tsLoc.textContent = "Local: Invalid timestamp";
+      tsUtc.textContent = "UTC: —";
+      return;
+    }
+    tsLoc.textContent = "Local: " + d.toString();
+    tsUtc.textContent = "UTC: " + d.toISOString();
+  }
+  function setTsNow() {
+    var nowMs = Date.now();
+    tsIn.value = String(Math.floor(nowMs / 1000));
+    convertUnix();
+    var d = new Date(nowMs);
+    var localIso = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) +
+      "T" + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+    dtIn.value = localIso;
+    dtOut.textContent = "Unix: " + Math.floor(nowMs / 1000) + " s (" + nowMs + " ms)";
+  }
+  document.getElementById("tsNowBtn").addEventListener("click", setTsNow);
+  document.getElementById("tsConvertBtn").addEventListener("click", convertUnix);
+  document.getElementById("dtToTsBtn").addEventListener("click", function () {
+    var v = dtIn.value;
+    if (!v) { dtOut.textContent = "Unix: Pick a date/time first"; return; }
+    var d = new Date(v);
+    if (isNaN(d.getTime())) { dtOut.textContent = "Unix: Invalid date"; return; }
+    var msVal = d.getTime();
+    dtOut.textContent = "Unix: " + Math.floor(msVal / 1000) + " s (" + msVal + " ms)";
+  });
+
+  /* Boot */
+  if (storageGet(EINK_KEY) === "1") applyEink(true);
+  msInitBoard();
+  skReset(false);
+  calcRender();
+  mmShuffle();
+  renderSysInfo();
+  refreshUuid();
+  computeSha256();
+  runRegex();
+  setTsNow();
+})();
+</script>
+</body>
+</html>
